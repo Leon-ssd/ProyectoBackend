@@ -1,0 +1,5397 @@
+{
+  "tables": [
+    {
+      "id": "T9Jiao2E0dk_Pmqb6Q170",
+      "name": "Roles",
+      "x": -1159.1950219686755,
+      "y": 153.2044535210187,
+      "locked": false,
+      "fields": [
+        {
+          "name": "rol_id",
+          "type": "INTEGER",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "unsigned": false,
+          "notNull": true,
+          "increment": true,
+          "comment": "",
+          "id": "EQeUwGShNon24bo5bspCq"
+        },
+        {
+          "id": "9P88MkNgrkzbKqeOG-gEm",
+          "name": "nombre",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": true,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": 50
+        },
+        {
+          "id": "KAHqYDt5ZSPXAkPcnJjhJ",
+          "name": "ambito",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "ambito IN ('PLATAFORMA', 'EMPRESA')",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "CK: 'PLATAFORMA', 'EMPRESA'",
+          "size": 20
+        },
+        {
+          "id": "Xut0ieOlfRxxSj2zfGtk_",
+          "name": "descripcion",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": 255
+        }
+      ],
+      "comment": "",
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#175e7a",
+      "collapsed": false,
+      "width": 266
+    },
+    {
+      "id": "X5y8W--U6iZRA2EIelM6G",
+      "name": "Permisos",
+      "x": -189.5413355377757,
+      "y": 80.15220684790029,
+      "locked": false,
+      "fields": [
+        {
+          "name": "permiso_id",
+          "type": "INTEGER",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "unsigned": false,
+          "notNull": true,
+          "increment": true,
+          "comment": "",
+          "id": "qingV_rDL3ym6mLHUyUT9"
+        },
+        {
+          "id": "QnfqwxNg6ptx0URPTg-LF",
+          "name": "codigo",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": true,
+          "notNull": true,
+          "increment": false,
+          "comment": "ej. productos.crear, pedidos.reembolsar",
+          "size": 80
+        },
+        {
+          "id": "uUX9antqEsPAyK-I0cE8Y",
+          "name": "modulo",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": 50
+        },
+        {
+          "id": "xnKZ-Ob1GW2m61LeHYVBR",
+          "name": "descripcion",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": 255
+        }
+      ],
+      "comment": "",
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#175e7a",
+      "collapsed": false,
+      "width": 259
+    },
+    {
+      "id": "PFmlZgeg-mLh1TYrae9Ot",
+      "name": "Usuarios_roles",
+      "x": -683.4513556961484,
+      "y": -127.65450077712984,
+      "locked": false,
+      "fields": [
+        {
+          "name": "usuario_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "unsigned": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "FK → usuarios(usuario_id)",
+          "id": "Pc_4vBOyRCFWMvdVVUUuR",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "WkiwT9DDMzZC3XCzJ0UEP",
+          "name": "rol_id",
+          "type": "INTEGER",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "FK → roles(rol_id)",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "NaRTvaJV3katjGYcWdnbu",
+          "name": "asignado_en",
+          "type": "TIMESTAMP",
+          "default": "CURRENT_TIMESTAMP",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        }
+      ],
+      "comment": "",
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#175e7a",
+      "collapsed": false
+    },
+    {
+      "id": "V3jTe-fRHd1GDoolZ5txn",
+      "name": "Roles_permisos",
+      "x": -486.9735219830105,
+      "y": 77.4710544236093,
+      "locked": false,
+      "fields": [
+        {
+          "name": "rol_id",
+          "type": "INTEGER",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "unsigned": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "FK → roles(rol_id)",
+          "id": "STR_6zh4_8VBLqtLLajMB"
+        },
+        {
+          "id": "sv1k0wMG4iuejIXafMnik",
+          "name": "permiso_id",
+          "type": "INTEGER",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "FK → permisos(permiso_id)",
+          "size": "",
+          "values": []
+        }
+      ],
+      "comment": "",
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#175e7a",
+      "collapsed": false
+    },
+    {
+      "id": "J7Ykk-7Kz3QZAIyRRvG77",
+      "name": "Direcciones",
+      "x": -375.4121460836453,
+      "y": -1358.554944631576,
+      "locked": false,
+      "fields": [
+        {
+          "name": "direccion_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "unsigned": false,
+          "notNull": true,
+          "increment": true,
+          "comment": "",
+          "id": "T89epRav80oMUnP-UmCLu",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "ANLcgybesSllNi1jpefOF",
+          "name": "usuario_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "bUD7WT6oFpms9KgxKV1W2",
+          "name": "alias",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": 50
+        },
+        {
+          "id": "PfCDq7UARJWNr6-R1UWuC",
+          "name": "pais_iso",
+          "type": "CHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": 2
+        },
+        {
+          "id": "PHtzoEa6E6THeY-pPYEy_",
+          "name": "departamento_estado",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": 100
+        },
+        {
+          "id": "97hyOIWiWtV6VRVv7XxJx",
+          "name": "ciudad",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": 100
+        },
+        {
+          "id": "C7c3LlEL4lZxovkL-7UQ9",
+          "name": "codigo_postal",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": 20
+        },
+        {
+          "id": "N6iXrEPBxj3OHxFaiVc4m",
+          "name": "linea_direccion_1",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": 200
+        },
+        {
+          "id": "2zDrU8Q0vNDCmVItYgYux",
+          "name": "linea_direccion_2",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": 200
+        },
+        {
+          "id": "ZA07wD7vyszMJ0qUo5lD7",
+          "name": "referencia",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": 255
+        },
+        {
+          "id": "7iCsQNgPKhS2D5CyqW1eQ",
+          "name": "latitud",
+          "type": "DECIMAL",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "9,6"
+        },
+        {
+          "id": "LNdSWUYT2eJtzOMfY2zYQ",
+          "name": "longitud",
+          "type": "DECIMAL",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "9,6"
+        },
+        {
+          "id": "ztEivqyXiKMk7qtK7cV1q",
+          "name": "es_principal",
+          "type": "BOOLEAN",
+          "default": "FALSE",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        }
+      ],
+      "comment": "",
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#175e7a",
+      "collapsed": false,
+      "width": 337
+    },
+    {
+      "id": "0a_2aLwrMfaQ_IlGrUsQ6",
+      "name": "Usuarios",
+      "x": -244.93717776454218,
+      "y": -627.9958162556657,
+      "locked": false,
+      "fields": [
+        {
+          "name": "usuario_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "unsigned": false,
+          "notNull": true,
+          "increment": true,
+          "comment": "",
+          "id": "0f6CrD926cHs58c3Fv5vw",
+          "isArray": false,
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "nOV8Z4X7wN6ZbqXILxLP0",
+          "name": "email",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": true,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": 150
+        },
+        {
+          "id": "I49sSg3wYPOlelWlbvbhF",
+          "name": "password_hash",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": 255
+        },
+        {
+          "id": "GOR0OF9Rfur3GI8uyH1gq",
+          "name": "nombres",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": 100
+        },
+        {
+          "id": "iiXnFgURIN7FMtL5L8kh2",
+          "name": "apellidos",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": 100
+        },
+        {
+          "id": "P0EwzAdvQL5ifWsDQzaTp",
+          "name": "telefono",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": 25
+        },
+        {
+          "id": "YJCBaaeJInS9qwoZirdMl",
+          "name": "estado",
+          "type": "VARCHAR",
+          "default": "ACTIVO",
+          "check": "estado IN ('ACTIVO', 'INACTIVO', 'SUSPENDIDO')",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "CK: 'ACTIVO', 'INACTIVO', 'SUSPENDIDO'",
+          "size": 20,
+          "values": []
+        },
+        {
+          "id": "MHPyf_fdfFJLfEmyPiNBM",
+          "name": "email_verificado",
+          "type": "BOOLEAN",
+          "default": "FALSE",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "7ozfCnASS85BNcDZk1Mwk",
+          "name": "ultimo_acceso",
+          "type": "TIMESTAMP",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "-xlOEJGmYV7JvvExa_mUk",
+          "name": "creado_en",
+          "type": "TIMESTAMP",
+          "default": "CURRENT_TIMESTAMP",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "g7Yyl9_OzgEl3bPZOpkm3",
+          "name": "actualizado_en",
+          "type": "TIMESTAMP",
+          "default": "CURRENT_TIMESTAMP",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        }
+      ],
+      "comment": "",
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#175e7a",
+      "collapsed": false,
+      "width": 285
+    },
+    {
+      "id": "y5GoJuopPMmS3B3uHQvMQ",
+      "name": "Empresas",
+      "x": -1457.626736033923,
+      "y": -496.64097162078434,
+      "locked": false,
+      "fields": [
+        {
+          "name": "empresa_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "unsigned": false,
+          "notNull": true,
+          "increment": true,
+          "comment": "",
+          "id": "P4eLf5dkyrY95S4ANJCVO"
+        },
+        {
+          "id": "a0PB5rHV1Pfnp9HsQ1rK1",
+          "name": "razon_social",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": 200
+        },
+        {
+          "id": "wlrDlMZHUiepsqMtkP84g",
+          "name": "nombre_comercial",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": 150
+        },
+        {
+          "id": "lmA4CyZn62fXnYr_hdQ5I",
+          "name": "identificacion_fiscal",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": true,
+          "notNull": true,
+          "increment": false,
+          "comment": "(RUC/NIT/RFC/CIF)",
+          "size": 30
+        },
+        {
+          "id": "dp9Qs9AdO_1ECholcOT-5",
+          "name": "email_corporativo",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": 150
+        },
+        {
+          "id": "6kjX980VYiXcWoScgbiK9",
+          "name": "telefono_corporativo",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": 25
+        },
+        {
+          "id": "4aAZjq03HVdXeca6xJTcP",
+          "name": "estado_verificacion",
+          "type": "VARCHAR",
+          "default": "PENDIENTE",
+          "check": "estado_verificacion IN ('PENDIENTE', 'VERIFICADA', 'RECHAZADA', 'BLOQUEADA')",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "CK (PENDIENTE,\n    VERIFICADA, RECHAZADA, BLOQUEADA)",
+          "size": 20
+        },
+        {
+          "id": "HfA7LiG-hNn4nZbOAj1qs",
+          "name": "tasa_comision_base",
+          "type": "DECIMAL",
+          "default": "10.00",
+          "check": "tasa_comision_base >= 0 AND tasa_comision_base <= 100",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "CK (>= 0 AND <= 100)",
+          "size": "5,2"
+        },
+        {
+          "id": "26yADIVK1e-cl3xWuDDuU",
+          "name": "creado_en",
+          "type": "TIMESTAMP",
+          "default": "CURRENT_TIMESTAMP",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        }
+      ],
+      "comment": "",
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#175e7a",
+      "collapsed": false,
+      "width": 372
+    },
+    {
+      "id": "i54vrsZ2d8kV034yfhpXy",
+      "name": "Empresas_usuarios",
+      "x": -642.3531145955217,
+      "y": -458.86912720757994,
+      "locked": false,
+      "fields": [
+        {
+          "name": "empresa_usuario_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "unsigned": false,
+          "notNull": true,
+          "increment": true,
+          "comment": "",
+          "id": "6H0vW8grvlPGEdFSON9Oc",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "BFXBgI9Jzy7x1y9-rz_iS",
+          "name": "empresa_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "4PPzcm4zSrL0hElGXm4UQ",
+          "name": "usuario_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "sEra-pb-YCBeZA865ooA0",
+          "name": "rol_id",
+          "type": "INTEGER",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "pg3Vq1gUzFgfN013eYEvg",
+          "name": "activo",
+          "type": "BOOLEAN",
+          "default": "TRUE",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "tu4pD-qDDiodvCUz1hNZ3",
+          "name": "creado_en",
+          "type": "TIMESTAMP",
+          "default": "CURRENT_TIMESTAMP",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        }
+      ],
+      "comment": "",
+      "indices": [],
+      "uniqueConstraints": [
+        {
+          "id": 0,
+          "name": "Empresas_usuarios_unique_0",
+          "fields": [
+            "empresa_id",
+            "usuario_id"
+          ]
+        }
+      ],
+      "color": "#175e7a",
+      "collapsed": false,
+      "width": 306
+    },
+    {
+      "id": "OKdq5zqkg68QjPr-svLXQ",
+      "name": "Documentos_empresas",
+      "x": -1470.7798778617791,
+      "y": -870.3652074720368,
+      "locked": false,
+      "fields": [
+        {
+          "name": "documento_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "unsigned": false,
+          "notNull": true,
+          "increment": true,
+          "comment": "",
+          "id": "38s8_jGMpwNmj_08qhSrz",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "UfOnHjKyDQhIYKJ7Sg6hA",
+          "name": "empresa_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "pFbYnmGUbgti2EfkjL6IB",
+          "name": "tipo_documento",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "tipo_documento IN ('REGISTRO_FISCAL', 'ACTA_CONSTITUTIVA', 'IDENTIDAD_REP', 'CUENTA_BANCARIA')",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "CK (REGISTRO_FISCAL, ACTA_CONSTITUTIVA,\n    IDENTIDAD_REP, CUENTA_BANCARIA)",
+          "size": 50
+        },
+        {
+          "id": "xw0nB-Zo9XjqUnqDQ5NtA",
+          "name": "url_archivo",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": 500
+        },
+        {
+          "id": "bA4C-BT9XLOheFFQ6qNqg",
+          "name": "estado_revision",
+          "type": "VARCHAR",
+          "default": "PENDIENTE",
+          "check": "estado_revision IN ('PENDIENTE', 'APROBADO', 'RECHAZADO')",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "CK (PENDIENTE, APROBADO,\n    RECHAZADO)",
+          "size": 20
+        },
+        {
+          "id": "akga6iXHJhe1CjHt58LSI",
+          "name": "observaciones",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "wpBUUdoPjfPy_QM0jdGNq",
+          "name": "revisado_por",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "3SA6k4fUkwg43aGjl_5TT",
+          "name": "subido_en",
+          "type": "TIMESTAMP",
+          "default": "CURRENT_TIMESTAMP",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        }
+      ],
+      "comment": "",
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#175e7a",
+      "collapsed": false,
+      "width": 295
+    },
+    {
+      "id": "O6wyDWpQewsI_PylCuN31",
+      "name": "Sucursales",
+      "x": -1542.5435736482689,
+      "y": -1196.6932492192925,
+      "locked": false,
+      "fields": [
+        {
+          "name": "sucursal_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "unsigned": false,
+          "notNull": true,
+          "increment": true,
+          "comment": "",
+          "id": "zHnpT-Rp7qnFIwWjsvDJK",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "G3KXdHEEo56uuxy2ezPtn",
+          "name": "empresa_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "ZYP-gyBUQ2XXDFpaFQ80k",
+          "name": "direccion_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "uVmuK7VOsVAYO3Eof6uot",
+          "name": "nombre",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": 120
+        },
+        {
+          "id": "epSRuRQSxG7bIoPAVy-MC",
+          "name": "codigo_sucursal",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": 30
+        },
+        {
+          "id": "On4h84goZnqmn45uCjXfE",
+          "name": "telefono",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": 25
+        },
+        {
+          "id": "zZhcEwWm1IpHtT0wremjw",
+          "name": "activa",
+          "type": "BOOLEAN",
+          "default": "TRUE",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        }
+      ],
+      "comment": "",
+      "indices": [],
+      "uniqueConstraints": [
+        {
+          "id": 0,
+          "name": "Sucursales_unique_0",
+          "fields": [
+            "empresa_id",
+            "codigo_sucursal"
+          ]
+        }
+      ],
+      "color": "#175e7a",
+      "collapsed": false,
+      "width": 265
+    },
+    {
+      "id": "7kOA0EJG-gxYTimfZV-yB",
+      "name": "Tiendas",
+      "x": -2256.2693448641517,
+      "y": -1132.4905056157122,
+      "locked": false,
+      "fields": [
+        {
+          "name": "tienda_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "unsigned": false,
+          "notNull": true,
+          "increment": true,
+          "comment": "",
+          "id": "1UjBcyxIHNZsWUTbj4RNx",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "mq57xTK883cbSQiaDFRiB",
+          "name": "empresa_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "3vvOjhU-6zJrakVaqoKJh",
+          "name": "sucursal_principal_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "Pc_j-7YbznPcm8nO4D0c0",
+          "name": "nombre_tienda",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": 120
+        },
+        {
+          "id": "uCFHcMbjXT8Jjp2IMWvag",
+          "name": "slug",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": true,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": 140
+        },
+        {
+          "id": "jM0KUS_OtftBdDzbVjoY3",
+          "name": "descripcion",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "e4viaTIIBnvfvrwH1x_gF",
+          "name": "logo_url",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": 500
+        },
+        {
+          "id": "58JYNC-M9IrKz81YDtg7E",
+          "name": "banner_url",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": 500
+        },
+        {
+          "id": "h4gc-lhgJjGsV-M7vrSW9",
+          "name": "moneda_defecto",
+          "type": "CHAR",
+          "default": "USD",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": 3
+        },
+        {
+          "id": "DeXsXFKFfM9SbJOzNXzxK",
+          "name": "zona_horaria",
+          "type": "VARCHAR",
+          "default": "UTC",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": 50
+        },
+        {
+          "id": "KjZ1Sx9rZ1qzR0PAQATH7",
+          "name": "politica_devoluciones",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "Ae-FohfWIXOkwl3oI2wvJ",
+          "name": "tiempo_preparacion_horas",
+          "type": "INTEGER",
+          "default": "24",
+          "check": "tiempo_preparacion_horas >= 0",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "CK (>= 0)",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "tjByUamt6v-gffh1HLLwF",
+          "name": "calificacion_promedio",
+          "type": "DECIMAL",
+          "default": "0.00",
+          "check": "calificacion_promedio >= 0 AND calificacion_promedio <= 5",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "3,2"
+        },
+        {
+          "id": "YtytSMSRaha40LwIMlQ6r",
+          "name": "estado",
+          "type": "VARCHAR",
+          "default": "ACTIVA",
+          "check": "estado IN ('ACTIVA', 'PAUSADA', 'CERRADA')",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "CK (ACTIVA, PAUSADA, CERRADA)",
+          "size": 20
+        },
+        {
+          "id": "3hXsjmwpX3zucig_e_6Yk",
+          "name": "creado_en",
+          "type": "TIMESTAMP",
+          "default": "CURRENT_TIMESTAMP",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        }
+      ],
+      "comment": "",
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#175e7a",
+      "collapsed": false,
+      "width": 274
+    },
+    {
+      "id": "0hMNZq3kqpx5z2yte-TwL",
+      "name": "Almacenes",
+      "x": -740.1500420024589,
+      "y": -1177.3637469990088,
+      "locked": false,
+      "fields": [
+        {
+          "name": "almacen_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "unsigned": false,
+          "notNull": true,
+          "increment": true,
+          "comment": "",
+          "id": "nY1F2RptS7TIcW9O9VaDl",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "PnCS7pM1xnIImMEm0Rk8b",
+          "name": "empresa_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "r8IAu5l_ebogOeDhJVdSW",
+          "name": "sucursal_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "W-sW5uiQwSdy8aEMdYZGc",
+          "name": "direccion_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "eriCgruDb68JIn6raKqq6",
+          "name": "nombre",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": 120
+        },
+        {
+          "id": "3Vkf4eN8qmUINYHAgGN03",
+          "name": "codigo_almacen",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": 30
+        },
+        {
+          "id": "dCGe0ZCcVmGuEf1Q_7m6L",
+          "name": "activo",
+          "type": "BOOLEAN",
+          "default": "TRUE",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        }
+      ],
+      "comment": "",
+      "indices": [],
+      "uniqueConstraints": [
+        {
+          "id": 0,
+          "name": "Almacenes_unique_0",
+          "fields": [
+            "empresa_id",
+            "codigo_almacen"
+          ]
+        }
+      ],
+      "color": "#175e7a",
+      "collapsed": false,
+      "width": 266
+    },
+    {
+      "id": "8xa9I9200k_aWEUC-DuxA",
+      "name": "Categorias",
+      "x": -1172.607384907056,
+      "y": -1432.5544318803366,
+      "locked": false,
+      "fields": [
+        {
+          "name": "categoria_id",
+          "type": "INTEGER",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "unsigned": false,
+          "notNull": true,
+          "increment": true,
+          "comment": "",
+          "id": "yT3XqhauzgQ7nzukxEGK8"
+        },
+        {
+          "id": "9fcTBgK91GLEkp0FYiU03",
+          "name": "categoria_padre_id",
+          "type": "INTEGER",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "WGQdqfONrmEljNTJ3k2j3",
+          "name": "nombre",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": 100
+        },
+        {
+          "id": "yZ-R8Bn7Zju6m2N_4JIoA",
+          "name": "slug",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": true,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": 120
+        },
+        {
+          "id": "SF_5YDpzTfy7l_MyhyAT6",
+          "name": "nivel",
+          "type": "SMALLINT",
+          "default": "1",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "TbDCq5U8yP76MsbaqH1Ft",
+          "name": "activa",
+          "type": "BOOLEAN",
+          "default": "TRUE",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        }
+      ],
+      "comment": "",
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#175e7a",
+      "collapsed": false,
+      "width": 271
+    },
+    {
+      "id": "h-wDkwT7wKgftxeYqDnEe",
+      "name": "Marcas",
+      "x": -2330.770599575818,
+      "y": -1525.91899168622,
+      "locked": false,
+      "fields": [
+        {
+          "name": "marca_id",
+          "type": "INTEGER",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "unsigned": false,
+          "notNull": true,
+          "increment": true,
+          "comment": "",
+          "id": "2nwahiYTcLzcEl76fo-9_"
+        },
+        {
+          "id": "I9uQ9nHy7g9kjCU69YrRm",
+          "name": "nombre",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": true,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": 100
+        },
+        {
+          "id": "bFeLevif-PrsCSbNLVZVm",
+          "name": "slug",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": true,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": 120
+        },
+        {
+          "id": "h__55A6cxg9m6XYoRTptx",
+          "name": "logo_url",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": 500
+        },
+        {
+          "id": "84_Dck58avRKz7G7NO5Zo",
+          "name": "activa",
+          "type": "BOOLEAN",
+          "default": "TRUE",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        }
+      ],
+      "comment": "",
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#175e7a",
+      "collapsed": false
+    },
+    {
+      "id": "pjmeVDHU9V7FnIc6cfSZ2",
+      "name": "Productos",
+      "x": -1910.566926666006,
+      "y": -1530.1212169019063,
+      "locked": false,
+      "fields": [
+        {
+          "name": "producto_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "unsigned": false,
+          "notNull": true,
+          "increment": true,
+          "comment": "",
+          "id": "IH77o6VDamtAV9GnNJ4a0",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "2yLwVZEF27ncHblVA7NYQ",
+          "name": "tienda_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "VcQUSyt6qWM4Gvm34wz77",
+          "name": "marca_id",
+          "type": "INTEGER",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "YdRTlQqaYeOFhjRB8Hd70",
+          "name": "nombre",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": 200
+        },
+        {
+          "id": "dV48BwRbkcJm4mjOHjNkp",
+          "name": "slug",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": 220
+        },
+        {
+          "id": "jX8jW4iPpOTsc5pT5e7qP",
+          "name": "descripcion_corta",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": 500
+        },
+        {
+          "id": "cz6nYWhDIyfJcSA_lwaEM",
+          "name": "descripcion_larga",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "PQPmlj5rbYi1a7vTQ8Izh",
+          "name": "tipo_producto",
+          "type": "VARCHAR",
+          "default": "FISICO",
+          "check": "tipo_producto IN ('FISICO', 'DIGITAL', 'SERVICIO')",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "CK (FISICO, DIGITAL, SERVICIO)",
+          "size": 20
+        },
+        {
+          "id": "BOTGeWDxvWpCpmahM35ct",
+          "name": "estado",
+          "type": "VARCHAR",
+          "default": "BORRADOR",
+          "check": "estado IN ('BORRADOR', 'PUBLICADO', 'ARCHIVADO')",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "CK (BORRADOR, PUBLICADO, ARCHIVADO)",
+          "size": 20
+        },
+        {
+          "id": "2glr0TFiS0Qja0iYPypxD",
+          "name": "creado_en",
+          "type": "TIMESTAMP",
+          "default": "CURRENT_TIMESTAMP",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        }
+      ],
+      "comment": "",
+      "indices": [],
+      "uniqueConstraints": [
+        {
+          "id": 0,
+          "name": "Productos_unique_0",
+          "fields": [
+            "tienda_id",
+            "slug"
+          ]
+        }
+      ],
+      "color": "#175e7a",
+      "collapsed": false,
+      "width": 285
+    },
+    {
+      "id": "gXPpuHZDq8ReAJb850_3E",
+      "name": "Productos_categorias",
+      "x": -1521.4730126304971,
+      "y": -1532.2484128898268,
+      "locked": false,
+      "fields": [
+        {
+          "name": "producto_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "unsigned": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "id": "Rt80w8lWxOVlVbhkPGX1Y",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "Hg5L4bddkmuGqIv3nAR5K",
+          "name": "categoria_id",
+          "type": "INTEGER",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "F8LDC4vQmElZrtAMnUIGD",
+          "name": "es_principal",
+          "type": "BOOLEAN",
+          "default": "FALSE",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        }
+      ],
+      "comment": "",
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#175e7a",
+      "collapsed": false
+    },
+    {
+      "id": "BSTbfNUb7vfseqSSDZ_-a",
+      "name": "Productos_variantes",
+      "x": -1519.7483123051352,
+      "y": -1955.078210194532,
+      "locked": false,
+      "fields": [
+        {
+          "name": "variante_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "unsigned": false,
+          "notNull": true,
+          "increment": true,
+          "comment": "",
+          "id": "4za9Jtnouu7f5TO0pYYrK",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "CUzBRJqc-Ph0ou2nj3iG8",
+          "name": "producto_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "P0Fm0x1UNAZceaTZIlnrN",
+          "name": "sku",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": 60
+        },
+        {
+          "id": "-cNTYtNB1hiUGFVIv6DCS",
+          "name": "codigo_barras",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": 50
+        },
+        {
+          "id": "mKwiPncEd5V8R_kYk9h7e",
+          "name": "precio",
+          "type": "DECIMAL",
+          "default": "",
+          "check": "precio >= 0",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "CK (>= 0)",
+          "size": "12,2"
+        },
+        {
+          "id": "9j8RI0pDxv7Ny5mhrbl-l",
+          "name": "precio_comparacion",
+          "type": "DECIMAL",
+          "default": "",
+          "check": "precio_comparacion >= 0",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "CK (>= 0)",
+          "size": "12,2"
+        },
+        {
+          "id": "WA3i_WHzNcNWNLSw_XZUA",
+          "name": "peso_kg",
+          "type": "DECIMAL",
+          "default": "",
+          "check": "peso_kg >= 0",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "CK (>= 0)",
+          "size": "8,3"
+        },
+        {
+          "id": "Hd40b2Xa-R5ZCEyr-MuPG",
+          "name": "es_default",
+          "type": "BOOLEAN",
+          "default": "FALSE",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "tJAk6UY6CIFnYHGJK2Pzc",
+          "name": "activa",
+          "type": "BOOLEAN",
+          "default": "TRUE",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        }
+      ],
+      "comment": "",
+      "indices": [],
+      "uniqueConstraints": [
+        {
+          "id": 0,
+          "name": "Productos_variantes_unique_0",
+          "fields": [
+            "producto_id",
+            "sku"
+          ]
+        }
+      ],
+      "color": "#175e7a",
+      "collapsed": false,
+      "width": 317
+    },
+    {
+      "id": "_YPikZcnEQUDuZAmw5SKh",
+      "name": "Productos_imagenes",
+      "x": -1923.310509624018,
+      "y": -2023.4612970268777,
+      "locked": false,
+      "fields": [
+        {
+          "name": "imagen_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "unsigned": false,
+          "notNull": true,
+          "increment": true,
+          "comment": "",
+          "id": "g02I7qU7ii1x_rhk0nhl0",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "1ewtWlrEPJZvjCq6chhaq",
+          "name": "producto_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "qRH5dhj2wH_TnMdaHYTYb",
+          "name": "variante_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "rariml7qPb9OssCpmhEa1",
+          "name": "url",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": 500
+        },
+        {
+          "id": "UASoRXvK-yVB6SJWHn-_9",
+          "name": "texto_alternativo",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": 150
+        },
+        {
+          "id": "m06_VRrrjW7H_igeCBBEy",
+          "name": "orden",
+          "type": "SMALLINT",
+          "default": "0",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "Yclq_sphCiwR8egLhlVBh",
+          "name": "es_portada",
+          "type": "BOOLEAN",
+          "default": "FALSE",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        }
+      ],
+      "comment": "",
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#175e7a",
+      "collapsed": false,
+      "width": 281
+    },
+    {
+      "id": "lEzfbL52tkPZGe_6ZkhR4",
+      "name": "Atributos",
+      "x": -1410.7838441133247,
+      "y": -2356.9164561182606,
+      "locked": false,
+      "fields": [
+        {
+          "name": "atributo_id",
+          "type": "INTEGER",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "unsigned": false,
+          "notNull": true,
+          "increment": true,
+          "comment": "",
+          "id": "TheiYenS4AVn3HDE_z6UD"
+        },
+        {
+          "id": "7Msrbu5H6F0EfT_3Wl6Ha",
+          "name": "nombre",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": true,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": 80
+        },
+        {
+          "id": "hIotEgMZufqz4A3H6DAax",
+          "name": "tipo_dato",
+          "type": "VARCHAR",
+          "default": "TEXTO",
+          "check": "tipo_dato IN ('TEXTO', 'NUMERO', 'COLOR_HEX')",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "CK (TEXTO, NUMERO, COLOR_HEX)",
+          "size": 20
+        },
+        {
+          "id": "OCeZoXIOt7c4Hij7mDH2K",
+          "name": "unidad_medida",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": 20
+        }
+      ],
+      "comment": "",
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#175e7a",
+      "collapsed": false,
+      "width": 274
+    },
+    {
+      "id": "au6p3Yp5GyPUhs1tclg5f",
+      "name": "Variantes_atributos",
+      "x": -1857.2254880438973,
+      "y": -2235.886342025704,
+      "locked": false,
+      "fields": [
+        {
+          "name": "variante_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "unsigned": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "id": "kj7-WtpGDzrEivaXx579A",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "f2fPACL-HDFclYkn-oylA",
+          "name": "atributo_id",
+          "type": "INTEGER",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "0IGWJBYlIJ6dDIQ8B3pk2",
+          "name": "valor",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": 100
+        }
+      ],
+      "comment": "",
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#175e7a",
+      "collapsed": false
+    },
+    {
+      "id": "TYka7frTXto4yopE0miKZ",
+      "name": "Inventarios",
+      "x": -822.4819875712352,
+      "y": -1877.9072107546715,
+      "locked": false,
+      "fields": [
+        {
+          "name": "inventario_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "unsigned": false,
+          "notNull": true,
+          "increment": true,
+          "comment": "",
+          "id": "bl-8_kT48_5i34y4XlsQ_",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "nVIkcBS02IgcAN1aYz6-c",
+          "name": "almacen_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "FOY28S_kehezGKCDJXhGj",
+          "name": "variante_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "-M89EdIW4bDaXbC-CXyU7",
+          "name": "stock_disponible",
+          "type": "INTEGER",
+          "default": "0",
+          "check": "stock_disponible >= 0",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "CK (>= 0)",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "grthbPBbuaFErROra9MUx",
+          "name": "stock_reservado",
+          "type": "INTEGER",
+          "default": "0",
+          "check": "stock_reservado >= 0",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "CK (>= 0)",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "MhlOJcV6Ii9G9y0ZmbxCR",
+          "name": "stock_minimo",
+          "type": "INTEGER",
+          "default": "0",
+          "check": "stock_minimo >= 0",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "CK (>= 0)",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "mLlshjKSNTVGmR9oOkmiq",
+          "name": "actualizado_en",
+          "type": "TIMESTAMP",
+          "default": "CURRENT_TIMESTAMP",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        }
+      ],
+      "comment": "",
+      "indices": [],
+      "uniqueConstraints": [
+        {
+          "id": 0,
+          "name": "Inventarios_unique_0",
+          "fields": [
+            "almacen_id",
+            "variante_id"
+          ]
+        }
+      ],
+      "color": "#175e7a",
+      "collapsed": false,
+      "width": 237
+    },
+    {
+      "id": "EByUz2DmMqUgwhnvL9N-6",
+      "name": "Movimientos_inventario",
+      "x": -174.27195142543223,
+      "y": -1912.6057736691635,
+      "locked": false,
+      "fields": [
+        {
+          "name": "movimiento_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "unsigned": false,
+          "notNull": true,
+          "increment": true,
+          "comment": "",
+          "id": "dix6GKaa64mil-_N4iuk_",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "ljmAl-i6LT5H5BhzPjwcc",
+          "name": "inventario_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "THAy5QHMKOC1QxgPc_A5f",
+          "name": "usuario_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "l2YO4Q3Y3j0h_S_1AnAyC",
+          "name": "tipo_movimiento",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "tipo_movimiento IN ('ENTRADA', 'SALIDA', 'RESERVA', 'LIBERACION', 'AJUSTE', 'DEVOLUCION')",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "CK (ENTRADA, SALIDA, RESERVA, LIBERACION,\n    AJUSTE, DEVOLUCION)",
+          "size": 20
+        },
+        {
+          "id": "r6SZnR6hlZ5bRWf7pPJ8l",
+          "name": "cantidad",
+          "type": "INTEGER",
+          "default": "",
+          "check": "cantidad <> 0",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "CK (<> 0)",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "GC9z2y4ymKNXfWrN6pAXH",
+          "name": "stock_anterior",
+          "type": "INTEGER",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "LxZSxP81Q46N-zokFSOIh",
+          "name": "stock_nuevo",
+          "type": "INTEGER",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "yerX5hvGoB-dD-soR88_K",
+          "name": "referencia_tipo",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "(ej. PEDIDO, AJUSTE_MANUAL)",
+          "size": 30
+        },
+        {
+          "id": "IgR7efXRZTExh7On5CGBk",
+          "name": "referencia_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "LLHqwJ_J88dkZUUuZFOCc",
+          "name": "motivo",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": 255
+        },
+        {
+          "id": "rNIGHPKvKiVeoIpC51kaI",
+          "name": "creado_en",
+          "type": "TIMESTAMP",
+          "default": "CURRENT_TIMESTAMP",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        }
+      ],
+      "comment": "",
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#175e7a",
+      "collapsed": false,
+      "width": 264
+    },
+    {
+      "id": "1NR49uc9zEewxl0P8_PHE",
+      "name": "Carritos",
+      "x": 354.0127158320006,
+      "y": -1917.3964945405862,
+      "locked": false,
+      "fields": [
+        {
+          "name": "carrito_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "unsigned": false,
+          "notNull": true,
+          "increment": true,
+          "comment": "",
+          "id": "V7EtG7VeIkJTJMxH_8_jO",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "Yf3ECKhmdw2RlfIv_PknU",
+          "name": "usuario_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "4mPxdb9Xwlgi1bpVTvhHV",
+          "name": "token_sesion",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "usuario_id IS NOT NULL OR token_sesion IS NOT NULL",
+          "primary": false,
+          "unique": true,
+          "notNull": false,
+          "increment": false,
+          "comment": "CK (usuario_id IS NOT NULL OR token_sesion IS NOT NULL)",
+          "size": 120
+        },
+        {
+          "id": "KDi864wBdVJSvUFlzAe4c",
+          "name": "estado",
+          "type": "VARCHAR",
+          "default": "ACTIVO",
+          "check": "estado IN ('ACTIVO', 'CONVERTIDO', 'ABANDONADO')",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "CK (ACTIVO, CONVERTIDO, ABANDONADO)",
+          "size": 20
+        },
+        {
+          "id": "iiENDQJV_jj_IFkpRxWFq",
+          "name": "creado_en",
+          "type": "TIMESTAMP",
+          "default": "CURRENT_TIMESTAMP",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "2M3l6cp_mkiZ-3bWQ5bS1",
+          "name": "actualizado_en",
+          "type": "TIMESTAMP",
+          "default": "CURRENT_TIMESTAMP",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        }
+      ],
+      "comment": "",
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#175e7a",
+      "collapsed": false,
+      "width": 254
+    },
+    {
+      "id": "XJcryP6Xfg_oeMOijkqAU",
+      "name": "Carritos_detalles",
+      "x": -427.44886603171506,
+      "y": -2289.3101498203077,
+      "locked": false,
+      "fields": [
+        {
+          "name": "carrito_detalle_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "unsigned": false,
+          "notNull": true,
+          "increment": true,
+          "comment": "",
+          "id": "SGvcY8_Vd5pxT2VI3CyW2",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "5RWl7F3_kB2_ZfR3tz-L-",
+          "name": "carrito_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "LTpnUKxBRHrilmrpL7tYz",
+          "name": "variante_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "YvmW2PzNiaO-S-QbyYbMV",
+          "name": "cantidad",
+          "type": "INTEGER",
+          "default": "",
+          "check": "cantidad > 0",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "CK (> 0)",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "n-vRCOGSxXMPglf59AtYv",
+          "name": "agregado_en",
+          "type": "TIMESTAMP",
+          "default": "CURRENT_TIMESTAMP",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        }
+      ],
+      "comment": "",
+      "indices": [],
+      "uniqueConstraints": [
+        {
+          "id": 0,
+          "name": "Carritos_detalles_unique_0",
+          "fields": [
+            "carrito_id",
+            "variante_id"
+          ]
+        }
+      ],
+      "color": "#175e7a",
+      "collapsed": false,
+      "width": 282
+    },
+    {
+      "id": "kv4XVA1dL0qmxQ5O4-xlp",
+      "name": "Listas_deseos",
+      "x": 316.271552378784,
+      "y": -1550.3365625939525,
+      "locked": false,
+      "fields": [
+        {
+          "name": "lista_deseo_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "unsigned": false,
+          "notNull": true,
+          "increment": true,
+          "comment": "",
+          "id": "lhrmlHsAI0v0gE9h_C_zD",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "ggkOKRP3CieHtanzoh987",
+          "name": "usuario_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "w5D1YfpL3AQvhqCp1Rb2Y",
+          "name": "variante_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "eOKbRAn-hlSxkew32fw3y",
+          "name": "creado_en",
+          "type": "TIMESTAMP",
+          "default": "CURRENT_TIMESTAMP",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        }
+      ],
+      "comment": "",
+      "indices": [],
+      "uniqueConstraints": [
+        {
+          "id": 0,
+          "name": "Listas_deseos_unique_0",
+          "fields": [
+            "usuario_id",
+            "variante_id"
+          ]
+        }
+      ],
+      "color": "#175e7a",
+      "collapsed": false
+    },
+    {
+      "id": "GEUOhg0xw_FjEim0OokEK",
+      "name": "Estados_pedidos",
+      "x": -129.4319758872271,
+      "y": 658.9464099767862,
+      "locked": false,
+      "fields": [
+        {
+          "name": "estado_id",
+          "type": "SMALLINT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "unsigned": false,
+          "notNull": true,
+          "increment": true,
+          "comment": "",
+          "id": "iIgu-Akpgxor9Ij8kpgKB",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "y3GpqKRNZy60BU-0GUzE0",
+          "name": "codigo",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": true,
+          "notNull": true,
+          "increment": false,
+          "comment": "(ej. PENDIENTE_PAGO, PAGADO, EN_PREPARACION,\n    ENVIADO, ENTREGADO, CANCELADO)",
+          "size": 30
+        },
+        {
+          "id": "3OzCecAsPQhVN0JDTCQms",
+          "name": "nombre",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": 60
+        },
+        {
+          "id": "PbOBcmDJKeoNGFtbPYgM4",
+          "name": "ambito",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "ambito IN ('GLOBAL', 'SUBPEDIDO', 'AMBOS')",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "CK (GLOBAL, SUBPEDIDO, AMBOS)",
+          "size": 20
+        },
+        {
+          "id": "Ix65oRpd57-XUcZsRREVS",
+          "name": "orden_secuencia",
+          "type": "SMALLINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        }
+      ],
+      "comment": "",
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#175e7a",
+      "collapsed": false,
+      "width": 273
+    },
+    {
+      "id": "E4cCHP_Z1tNJBLgcZdko4",
+      "name": "Promociones",
+      "x": -1256.6960055830868,
+      "y": 493.3434799337222,
+      "locked": false,
+      "fields": [
+        {
+          "name": "promocion_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "unsigned": false,
+          "notNull": true,
+          "increment": true,
+          "comment": "",
+          "id": "kRgypxrLun2_W24ZTiM0L",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "rRQ3alHfsxrrj6uVqiQvK",
+          "name": "tienda_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "WYKvu36z4g3LOWSPlTm-M",
+          "name": "nombre",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": 120
+        },
+        {
+          "id": "LvJQ2XE1hlnzMCTCkk47g",
+          "name": "codigo_cupon",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": true,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": 40
+        },
+        {
+          "id": "jQrbmQPO6q_beQqUBPBgS",
+          "name": "tipo_descuento",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "tipo_descuento IN ('PORCENTAJE', 'MONTO_FIJO', 'ENVIO_GRATIS')",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "CK (PORCENTAJE, MONTO_FIJO, ENVIO_GRATIS)",
+          "size": 20
+        },
+        {
+          "id": "aKIFa7Jlln6ax7NPS9SFM",
+          "name": "valor_descuento",
+          "type": "DECIMAL",
+          "default": "",
+          "check": "valor_descuento >= 0",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "CK (>= 0)",
+          "size": "12,2"
+        },
+        {
+          "id": "Nz1qcldQE40ZJBV-Wg62m",
+          "name": "monto_minimo_compra",
+          "type": "DECIMAL",
+          "default": "0.00",
+          "check": "monto_minimo_compra >= 0",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "12,2"
+        },
+        {
+          "id": "5iu5tj-FRCOnXVpes9IdQ",
+          "name": "fecha_inicio",
+          "type": "TIMESTAMP",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "_RFWHtNEMqDw-rQMMTYD9",
+          "name": "fecha_fin",
+          "type": "TIMESTAMP",
+          "default": "",
+          "check": "fecha_fin > fecha_inicio",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "DYJ8MlEE7fxW6p9xD4UGR",
+          "name": "usos_maximos",
+          "type": "INTEGER",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "Vwx0TQX2LSe06oH8DI-s4",
+          "name": "usos_actuales",
+          "type": "INTEGER",
+          "default": "0",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "qht4tpiS2XLpIQNQXsqJR",
+          "name": "activa",
+          "type": "BOOLEAN",
+          "default": "TRUE",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        }
+      ],
+      "comment": "Restricción: CK(fecha_fin > fecha_inicio)",
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#175e7a",
+      "collapsed": false,
+      "width": 348
+    },
+    {
+      "id": "ee16_cwyBt37awcdC0ZTS",
+      "name": "Pedidos",
+      "x": 252.93566073456145,
+      "y": 341.5012323467714,
+      "locked": false,
+      "fields": [
+        {
+          "name": "pedido_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "unsigned": false,
+          "notNull": true,
+          "increment": true,
+          "comment": "",
+          "id": "TnkAfQ2DwOqYCyT4pXhb7",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "gHEfRCf7sDn02afW6pSwR",
+          "name": "numero_pedido",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": true,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": 30
+        },
+        {
+          "id": "7HAXCYToaEeuaglN8ABSV",
+          "name": "usuario_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "vqJYDxeUVDDwZg21QKTnD",
+          "name": "estado_id",
+          "type": "SMALLINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "NEkn_FKeEjQ5aOHHc0Iz6",
+          "name": "promocion_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "KdYJL6dXJc9E-uxmBwf10",
+          "name": "direccion_envio",
+          "type": "JSONB",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "(Dirección al\n    momento de comprar)",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "3UITwWHdsA2IMZVNpFs8x",
+          "name": "moneda",
+          "type": "CHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": 3
+        },
+        {
+          "id": "KEvnelnTu46gHAU_TbCDO",
+          "name": "subtotal",
+          "type": "DECIMAL",
+          "default": "",
+          "check": "subtotal >= 0",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "CK (>= 0)",
+          "size": "12,2"
+        },
+        {
+          "id": "VHvcExZJ9RuzFuA0uD9_-",
+          "name": "descuento_total",
+          "type": "DECIMAL",
+          "default": "0.00",
+          "check": "descuento_total >= 0",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "12,2"
+        },
+        {
+          "id": "NeDBgxwpdGXx0MRoVps3V",
+          "name": "costo_envio_total",
+          "type": "DECIMAL",
+          "default": "0.00",
+          "check": "costo_envio_total >= 0",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "12,2"
+        },
+        {
+          "id": "s7zELiDFCZtIGcfHMm3zk",
+          "name": "impuestos_total",
+          "type": "DECIMAL",
+          "default": "0.00",
+          "check": "impuestos_total >= 0",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "12,2"
+        },
+        {
+          "id": "OETvjOhfvffgO6on-Ih7M",
+          "name": "total_general",
+          "type": "DECIMAL",
+          "default": "",
+          "check": "total_general >= 0",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "CK (>= 0)",
+          "size": "12,2"
+        },
+        {
+          "id": "-gIZh31gU8Yf5NdVMusOc",
+          "name": "creado_en",
+          "type": "TIMESTAMP",
+          "default": "CURRENT_TIMESTAMP",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        }
+      ],
+      "comment": "",
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#175e7a",
+      "collapsed": false,
+      "width": 296
+    },
+    {
+      "id": "lmBaaTLE1sPoQKDMVqO1M",
+      "name": "Pedidos_empresas",
+      "x": -1885.5832373530807,
+      "y": 301.32271217270556,
+      "locked": false,
+      "fields": [
+        {
+          "name": "pedido_empresa_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "unsigned": false,
+          "notNull": true,
+          "increment": true,
+          "comment": "",
+          "id": "RSsdBr-zRKuxAmE8SWA9y",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "F-tvKK7Ohnb0Nj5ziqpId",
+          "name": "pedido_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "Lri-E2HQ21BmotpGgJWWj",
+          "name": "tienda_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "X2pgQWb5uI1R53DTp0Z6E",
+          "name": "estado_id",
+          "type": "SMALLINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "tc6hIJ3fKPkOL75RAVreD",
+          "name": "promocion_tienda_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "gLQJuZVghlD_Rl5ZPDxlf",
+          "name": "subtotal",
+          "type": "DECIMAL",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "12,2"
+        },
+        {
+          "id": "I2czZIZcsWW9AJB0Eeo7q",
+          "name": "descuento",
+          "type": "DECIMAL",
+          "default": "0.00",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "12,2"
+        },
+        {
+          "id": "XTgS_oXqBXBgP65DMyWgY",
+          "name": "costo_envio",
+          "type": "DECIMAL",
+          "default": "0.00",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "12,2"
+        },
+        {
+          "id": "3OoeNsqi_gr6WVvlppHj9",
+          "name": "impuestos",
+          "type": "DECIMAL",
+          "default": "0.00",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "12,2"
+        },
+        {
+          "id": "s_TQHKbRf-qv9OMAYBcq5",
+          "name": "total_subpedido",
+          "type": "DECIMAL",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "12,2"
+        },
+        {
+          "id": "EHL4fJfLvH8C4fcfPuG22",
+          "name": "porcentaje_comision_aplicado",
+          "type": "DECIMAL",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "5,2"
+        },
+        {
+          "id": "Ca6wQ_m2RXFCyk-2E6bYY",
+          "name": "monto_comision",
+          "type": "DECIMAL",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "12,2"
+        },
+        {
+          "id": "BC54S9E2u-p8Njh1ogTDM",
+          "name": "monto_neto_empresa",
+          "type": "DECIMAL",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "12,2"
+        },
+        {
+          "id": "YvytVbbZIXGIwJXnDOIO3",
+          "name": "creado_en",
+          "type": "TIMESTAMP",
+          "default": "CURRENT_TIMESTAMP",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        }
+      ],
+      "comment": "",
+      "indices": [],
+      "uniqueConstraints": [
+        {
+          "id": 0,
+          "name": "Pedidos_empresas_unique_0",
+          "fields": [
+            "pedido_id",
+            "tienda_id"
+          ]
+        }
+      ],
+      "color": "#175e7a",
+      "collapsed": false,
+      "width": 284
+    },
+    {
+      "id": "NJXyLcW2yHMB2iB2nxYuC",
+      "name": "Pedidos_detalles",
+      "x": -1142.4229286062246,
+      "y": 1023.7384578875715,
+      "locked": false,
+      "fields": [
+        {
+          "name": "pedido_detalle_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "unsigned": false,
+          "notNull": true,
+          "increment": true,
+          "comment": "",
+          "id": "yJBCI9JHzeTXBSCMCFs2B",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "372-LhiWvI31s5mKF4s2I",
+          "name": "pedido_empresa_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "xDP20-nfVIFceFUM0XBfD",
+          "name": "variante_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "CmIPz7iPr3nVltiq_ZDak",
+          "name": "almacen_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "0sfGuzq52m0-Spgic_Aym",
+          "name": "nombre_producto",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": 200
+        },
+        {
+          "id": "htM0ze5n9RFpE_0SbwKIu",
+          "name": "sku",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": 60
+        },
+        {
+          "id": "oAYw-YLPp16G5lSOsJpBn",
+          "name": "cantidad",
+          "type": "INTEGER",
+          "default": "",
+          "check": "cantidad > 0",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "CK (> 0)",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "gng-2hi7glOG8j7m900CN",
+          "name": "precio_unitario",
+          "type": "DECIMAL",
+          "default": "",
+          "check": "precio_unitario >= 0",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "CK (>= 0)",
+          "size": "12,2"
+        },
+        {
+          "id": "VMw3W6xqY8bHsHNvu-NSp",
+          "name": "descuento_linea",
+          "type": "DECIMAL",
+          "default": "0.00",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "12,2"
+        },
+        {
+          "id": "r_o0hkVbKuR0kPLedS3xZ",
+          "name": "impuesto_linea",
+          "type": "DECIMAL",
+          "default": "0.00",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "12,2"
+        },
+        {
+          "id": "7iXO-YkYL4y3lw8i0yeB3",
+          "name": "subtotal_linea",
+          "type": "DECIMAL",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "12,2"
+        }
+      ],
+      "comment": "",
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#175e7a",
+      "collapsed": false,
+      "width": 292
+    },
+    {
+      "id": "1GovhfFljH6K9YqVR3gog",
+      "name": "Historial_pedidos",
+      "x": -169.08860951784663,
+      "y": 952.2527469875768,
+      "locked": false,
+      "fields": [
+        {
+          "name": "historial_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "unsigned": false,
+          "notNull": true,
+          "increment": true,
+          "comment": "",
+          "id": "lk57cRkIya9tGyc3gKZQ6",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "L8-vOHHyjFNZ6kVf4uLsr",
+          "name": "pedido_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "tsBrPRovO-ObnICPVx4sL",
+          "name": "pedido_empresa_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "bSKE11ZlErW98zn5QLYE0",
+          "name": "estado_anterior_id",
+          "type": "SMALLINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "2Lv9EgwDGyHL1fWITKwtq",
+          "name": "estado_nuevo_id",
+          "type": "SMALLINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "qUl3SQcB2qzbhCqxS2rDr",
+          "name": "usuario_cambio_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "NzywoSgmBnkqGI51g0cdX",
+          "name": "comentario",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": 500
+        },
+        {
+          "id": "ITLPVJVUjjKkZf1aXstds",
+          "name": "fecha_cambio",
+          "type": "TIMESTAMP",
+          "default": "CURRENT_TIMESTAMP",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        }
+      ],
+      "comment": "",
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#175e7a",
+      "collapsed": false,
+      "width": 270
+    },
+    {
+      "id": "EY-3qdBLHbsWkaZBrDxYr",
+      "name": "Metodos_pago",
+      "x": 292.4253483828856,
+      "y": -509.46685327146326,
+      "locked": false,
+      "fields": [
+        {
+          "name": "metodo_pago_id",
+          "type": "SMALLINT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "unsigned": false,
+          "notNull": true,
+          "increment": true,
+          "comment": "",
+          "id": "f6ILgG5NDQerG5yxLSVdK",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "Hv44MLRYf_59vvLmtnpOB",
+          "name": "codigo",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": true,
+          "notNull": true,
+          "increment": false,
+          "comment": "(ej. TARJETA_STRIPE, PAYPAL, TRANSFERENCIA)",
+          "size": 30
+        },
+        {
+          "id": "p52TVy0SeVoLnrZfxQ0NC",
+          "name": "nombre",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": 80
+        },
+        {
+          "id": "fr2xYawAndsZB7XwJzIAt",
+          "name": "proveedor",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": 60
+        },
+        {
+          "id": "ccgTjM_XUnh0-EjRndumg",
+          "name": "activo",
+          "type": "BOOLEAN",
+          "default": "TRUE",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        }
+      ],
+      "comment": "",
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#175e7a",
+      "collapsed": false,
+      "width": 292
+    },
+    {
+      "id": "90aowc1eYouKDcU4lHOCw",
+      "name": "Pagos",
+      "x": 727.0990004109079,
+      "y": -61.29898787081163,
+      "locked": false,
+      "fields": [
+        {
+          "name": "pago_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "unsigned": false,
+          "notNull": true,
+          "increment": true,
+          "comment": "",
+          "id": "zExiemPXhfucTj7Ka5bwa",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "_Mi4QmsrFvGasu-3HcmAB",
+          "name": "pedido_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "K-PLcufCbxc-CSR56bgWE",
+          "name": "metodo_pago_id",
+          "type": "SMALLINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "O7o4K-5WOMxWsbUhEjn1i",
+          "name": "transaccion_externa_id",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": true,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": 150
+        },
+        {
+          "id": "K5wwWublvrKs4vBBeBwTt",
+          "name": "monto",
+          "type": "DECIMAL",
+          "default": "",
+          "check": "monto > 0",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "CK (> 0)",
+          "size": "12,2"
+        },
+        {
+          "id": "QcAzyriyPH5Du6MInzyNi",
+          "name": "moneda",
+          "type": "CHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": 3
+        },
+        {
+          "id": "O8XlokDsmglb5ei_61agx",
+          "name": "estado_pago",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "estado_pago IN ('PENDIENTE', 'AUTORIZADO', 'CAPTURADO', 'FALLIDO', 'REEMBOLSADO')",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "CK (PENDIENTE, AUTORIZADO, CAPTURADO, FALLIDO,\n    REEMBOLSADO)",
+          "size": 20
+        },
+        {
+          "id": "h7M2B3mo-2aW1-30mRZIb",
+          "name": "respuesta_pasarela",
+          "type": "JSONB",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "6RSpEnbOILD02dmvjYcJT",
+          "name": "fecha_pago",
+          "type": "TIMESTAMP",
+          "default": "CURRENT_TIMESTAMP",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        }
+      ],
+      "comment": "",
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#175e7a",
+      "collapsed": false,
+      "width": 326
+    },
+    {
+      "id": "iUeQbrNKTmGR34UUzjIZI",
+      "name": "Envios",
+      "x": -1510.3744798213,
+      "y": -101.43583741175149,
+      "locked": false,
+      "fields": [
+        {
+          "name": "envio_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "unsigned": false,
+          "notNull": true,
+          "increment": true,
+          "comment": "",
+          "id": "Z0neQYWTBKYkF9_UAbWRK",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "5Q-0WqnfnRLBwiTdusSLr",
+          "name": "pedido_empresa_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "kJhyLrta0egyxJSRBTDmi",
+          "name": "almacen_origen_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "HUxYZQXJBijS5eopKCE5h",
+          "name": "transportadora",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": 80
+        },
+        {
+          "id": "H9xMxBuGsJW3D7yGo60-J",
+          "name": "numero_guia",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": 100
+        },
+        {
+          "id": "b6Lu0HZgT62l4i1qBvxQo",
+          "name": "url_rastreo",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": 500
+        },
+        {
+          "id": "-xrvBEcUaBKScKy96abuZ",
+          "name": "costo_envio",
+          "type": "DECIMAL",
+          "default": "0.00",
+          "check": "costo_envio >= 0",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "12,2"
+        },
+        {
+          "id": "oXNWS0X6myJUp9CEheqr2",
+          "name": "estado_envio",
+          "type": "VARCHAR",
+          "default": "PENDIENTE",
+          "check": "estado_envio IN ('PENDIENTE', 'ETIQUETA_CREADA', 'EN_TRANSITO', 'ENTREGADO', 'DEVUELTO')",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "CK (PENDIENTE,\n    ETIQUETA_CREADA, EN_TRANSITO, ENTREGADO, DEVUELTO)",
+          "size": 30
+        },
+        {
+          "id": "i_mYkInn18Z4oMncgTN_5",
+          "name": "fecha_despacho",
+          "type": "TIMESTAMP",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "68F45fKgPFzo-PGU0HnEn",
+          "name": "fecha_estimada_entrega",
+          "type": "DATE",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "wCtG7Y8LBpFco-T7wPIrO",
+          "name": "fecha_entrega_real",
+          "type": "TIMESTAMP",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        }
+      ],
+      "comment": "",
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#175e7a",
+      "collapsed": false,
+      "width": 269
+    },
+    {
+      "id": "AitR0pOJsUjMOSF4b1c8H",
+      "name": "Seguimiento_envios",
+      "x": -2409.4195437208627,
+      "y": -183.20491329339302,
+      "locked": false,
+      "fields": [
+        {
+          "name": "seguimiento_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "unsigned": false,
+          "notNull": true,
+          "increment": true,
+          "comment": "",
+          "id": "KCq4RfjiH8DbI6P4Jw0z1",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "keXNmL1oRxLtdol76fqfY",
+          "name": "envio_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "-bes5CdpjGL2IqhVKiycZ",
+          "name": "estado",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": 50
+        },
+        {
+          "id": "EZSjUfE0hnlE_p_i1LarM",
+          "name": "ubicacion",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": 150
+        },
+        {
+          "id": "adHJ--41u08KVVOR_9Vzo",
+          "name": "descripcion",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": 300
+        },
+        {
+          "id": "68bZ1LNVNCHO2FRKoROjb",
+          "name": "fecha_evento",
+          "type": "TIMESTAMP",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        }
+      ],
+      "comment": "",
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#175e7a",
+      "collapsed": false,
+      "width": 256
+    },
+    {
+      "id": "bjBTYMeDAUntYADChDpX9",
+      "name": "Auditorias",
+      "x": 394.2879746933771,
+      "y": -1004.2456970864735,
+      "locked": false,
+      "fields": [
+        {
+          "name": "auditoria_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "unsigned": false,
+          "notNull": true,
+          "increment": true,
+          "comment": "",
+          "id": "V2_2rXgwWkDEOkU74VlP_",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "HNzSyglaq1qrsuLs2gC1f",
+          "name": "usuario_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "EuNQD6R6jFSyIl-Co-FpF",
+          "name": "tabla_afectada",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": 60
+        },
+        {
+          "id": "emoyR7hg7M_THY6xbO5Se",
+          "name": "registro_id",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": 60
+        },
+        {
+          "id": "f66nnprX15-tkuvR64ibT",
+          "name": "accion",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": 15
+        },
+        {
+          "id": "EeJH6WV9dwftryXFjIOr6",
+          "name": "datos_anteriores",
+          "type": "JSONB",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "9ev1PqrFX9wPpE9Toi8T8",
+          "name": "datos_nuevos",
+          "type": "JSONB",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        },
+        {
+          "id": "YqPWm3BY5ThTM5YlC2q3R",
+          "name": "ip_origen",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": 45
+        },
+        {
+          "id": "Dz0QJPngufduULHVWJeAz",
+          "name": "user_agent",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": 255
+        },
+        {
+          "id": "pkpZvWOJp9giBhlnF4c1q",
+          "name": "fecha_evento",
+          "type": "TIMESTAMP",
+          "default": "CURRENT_TIMESTAMP",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "",
+          "values": []
+        }
+      ],
+      "comment": "",
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#175e7a",
+      "collapsed": false,
+      "width": 291
+    }
+  ],
+  "relationships": [
+    {
+      "startTableId": "J7Ykk-7Kz3QZAIyRRvG77",
+      "startFieldId": "ANLcgybesSllNi1jpefOF",
+      "endTableId": "0a_2aLwrMfaQ_IlGrUsQ6",
+      "endFieldId": "0f6CrD926cHs58c3Fv5vw",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "ANLcgybesSllNi1jpefOF",
+          "endFieldId": "0f6CrD926cHs58c3Fv5vw"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "Set null",
+      "name": "fk_Direcciones_usuario_id_Usuarios",
+      "color": "#808080",
+      "id": "xq7-Z9rWwGTSKfCyU2oMa"
+    },
+    {
+      "startTableId": "PFmlZgeg-mLh1TYrae9Ot",
+      "startFieldId": "Pc_4vBOyRCFWMvdVVUUuR",
+      "endTableId": "0a_2aLwrMfaQ_IlGrUsQ6",
+      "endFieldId": "0f6CrD926cHs58c3Fv5vw",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "Pc_4vBOyRCFWMvdVVUUuR",
+          "endFieldId": "0f6CrD926cHs58c3Fv5vw"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "Cascade",
+      "name": "fk_Usuarios_roles_usuario_id_Usuarios",
+      "color": "#808080",
+      "id": "zP2yJPS3xI9KEaGxcI5EJ"
+    },
+    {
+      "startTableId": "PFmlZgeg-mLh1TYrae9Ot",
+      "startFieldId": "WkiwT9DDMzZC3XCzJ0UEP",
+      "endTableId": "T9Jiao2E0dk_Pmqb6Q170",
+      "endFieldId": "EQeUwGShNon24bo5bspCq",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "WkiwT9DDMzZC3XCzJ0UEP",
+          "endFieldId": "EQeUwGShNon24bo5bspCq"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "name": "fk_Usuarios_roles_rol_id_Roles",
+      "color": "#808080",
+      "id": "DhHZpKzwvVbRf-3pp0-il"
+    },
+    {
+      "startTableId": "V3jTe-fRHd1GDoolZ5txn",
+      "startFieldId": "STR_6zh4_8VBLqtLLajMB",
+      "endTableId": "T9Jiao2E0dk_Pmqb6Q170",
+      "endFieldId": "EQeUwGShNon24bo5bspCq",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "STR_6zh4_8VBLqtLLajMB",
+          "endFieldId": "EQeUwGShNon24bo5bspCq"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "Cascade",
+      "name": "fk_Roles_permisos_rol_id_Roles",
+      "color": "#808080",
+      "id": "f1twR6UaMs38eWHyXSd3X"
+    },
+    {
+      "startTableId": "V3jTe-fRHd1GDoolZ5txn",
+      "startFieldId": "sv1k0wMG4iuejIXafMnik",
+      "endTableId": "X5y8W--U6iZRA2EIelM6G",
+      "endFieldId": "qingV_rDL3ym6mLHUyUT9",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "sv1k0wMG4iuejIXafMnik",
+          "endFieldId": "qingV_rDL3ym6mLHUyUT9"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "Cascade",
+      "name": "fk_Roles_permisos_permiso_id_Permisos",
+      "color": "#808080",
+      "id": "X5K8YztjDtzQ15c57A4bw"
+    },
+    {
+      "startTableId": "i54vrsZ2d8kV034yfhpXy",
+      "startFieldId": "BFXBgI9Jzy7x1y9-rz_iS",
+      "endTableId": "y5GoJuopPMmS3B3uHQvMQ",
+      "endFieldId": "P4eLf5dkyrY95S4ANJCVO",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "BFXBgI9Jzy7x1y9-rz_iS",
+          "endFieldId": "P4eLf5dkyrY95S4ANJCVO"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "Cascade",
+      "name": "fk_Empresas_usuarios_empresa_id_Empresas",
+      "color": "#808080",
+      "id": "FgGaxHs4rhfzdau1j9sKX"
+    },
+    {
+      "startTableId": "i54vrsZ2d8kV034yfhpXy",
+      "startFieldId": "4PPzcm4zSrL0hElGXm4UQ",
+      "endTableId": "0a_2aLwrMfaQ_IlGrUsQ6",
+      "endFieldId": "0f6CrD926cHs58c3Fv5vw",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "4PPzcm4zSrL0hElGXm4UQ",
+          "endFieldId": "0f6CrD926cHs58c3Fv5vw"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "Cascade",
+      "name": "fk_Empresas_usuarios_usuario_id_Usuarios",
+      "color": "#808080",
+      "id": "PjkkJJCOR4Em1mH_NigYb"
+    },
+    {
+      "startTableId": "i54vrsZ2d8kV034yfhpXy",
+      "startFieldId": "sEra-pb-YCBeZA865ooA0",
+      "endTableId": "T9Jiao2E0dk_Pmqb6Q170",
+      "endFieldId": "EQeUwGShNon24bo5bspCq",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "sEra-pb-YCBeZA865ooA0",
+          "endFieldId": "EQeUwGShNon24bo5bspCq"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "Restrict",
+      "name": "fk_Empresas_usuarios_rol_id_Roles",
+      "color": "#808080",
+      "id": "6c2YFzPVeLuq2TdBxl8A1"
+    },
+    {
+      "startTableId": "OKdq5zqkg68QjPr-svLXQ",
+      "startFieldId": "UfOnHjKyDQhIYKJ7Sg6hA",
+      "endTableId": "y5GoJuopPMmS3B3uHQvMQ",
+      "endFieldId": "P4eLf5dkyrY95S4ANJCVO",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "UfOnHjKyDQhIYKJ7Sg6hA",
+          "endFieldId": "P4eLf5dkyrY95S4ANJCVO"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "Cascade",
+      "name": "fk_Documentos_empresas_empresa_id_Empresas",
+      "color": "#808080",
+      "id": "4-Ivgp9K0Gi3wreIHDOv5"
+    },
+    {
+      "startTableId": "OKdq5zqkg68QjPr-svLXQ",
+      "startFieldId": "wpBUUdoPjfPy_QM0jdGNq",
+      "endTableId": "0a_2aLwrMfaQ_IlGrUsQ6",
+      "endFieldId": "0f6CrD926cHs58c3Fv5vw",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "wpBUUdoPjfPy_QM0jdGNq",
+          "endFieldId": "0f6CrD926cHs58c3Fv5vw"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "name": "fk_Documentos_empresas_revisado_por_Usuarios",
+      "color": "#808080",
+      "id": "GMkW9-0itDaqGWkKp1wjs"
+    },
+    {
+      "startTableId": "O6wyDWpQewsI_PylCuN31",
+      "startFieldId": "G3KXdHEEo56uuxy2ezPtn",
+      "endTableId": "y5GoJuopPMmS3B3uHQvMQ",
+      "endFieldId": "P4eLf5dkyrY95S4ANJCVO",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "G3KXdHEEo56uuxy2ezPtn",
+          "endFieldId": "P4eLf5dkyrY95S4ANJCVO"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "Cascade",
+      "name": "fk_Sucursales_empresa_id_Empresas",
+      "color": "#808080",
+      "id": "yYvQK9yhNw_BITJYmqxsd"
+    },
+    {
+      "startTableId": "O6wyDWpQewsI_PylCuN31",
+      "startFieldId": "ZYP-gyBUQ2XXDFpaFQ80k",
+      "endTableId": "J7Ykk-7Kz3QZAIyRRvG77",
+      "endFieldId": "T89epRav80oMUnP-UmCLu",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "ZYP-gyBUQ2XXDFpaFQ80k",
+          "endFieldId": "T89epRav80oMUnP-UmCLu"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "Restrict",
+      "name": "fk_Sucursales_direccion_id_Direcciones",
+      "color": "#808080",
+      "id": "V4wGPzYeMF_b1J2OC62sm"
+    },
+    {
+      "startTableId": "7kOA0EJG-gxYTimfZV-yB",
+      "startFieldId": "mq57xTK883cbSQiaDFRiB",
+      "endTableId": "y5GoJuopPMmS3B3uHQvMQ",
+      "endFieldId": "P4eLf5dkyrY95S4ANJCVO",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "mq57xTK883cbSQiaDFRiB",
+          "endFieldId": "P4eLf5dkyrY95S4ANJCVO"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "Cascade",
+      "name": "fk_Tiendas_empresa_id_Empresas",
+      "color": "#808080",
+      "id": "m6RROfzuYWlbELTLfLUpY"
+    },
+    {
+      "startTableId": "7kOA0EJG-gxYTimfZV-yB",
+      "startFieldId": "3vvOjhU-6zJrakVaqoKJh",
+      "endTableId": "O6wyDWpQewsI_PylCuN31",
+      "endFieldId": "zHnpT-Rp7qnFIwWjsvDJK",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "3vvOjhU-6zJrakVaqoKJh",
+          "endFieldId": "zHnpT-Rp7qnFIwWjsvDJK"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "Set null",
+      "name": "fk_Tiendas_sucursal_principal_id_Sucursales",
+      "color": "#808080",
+      "id": "yX96R8JvBbAp_acYei0h-"
+    },
+    {
+      "startTableId": "0hMNZq3kqpx5z2yte-TwL",
+      "startFieldId": "PnCS7pM1xnIImMEm0Rk8b",
+      "endTableId": "y5GoJuopPMmS3B3uHQvMQ",
+      "endFieldId": "P4eLf5dkyrY95S4ANJCVO",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "PnCS7pM1xnIImMEm0Rk8b",
+          "endFieldId": "P4eLf5dkyrY95S4ANJCVO"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "Cascade",
+      "name": "fk_Almacenes_empresa_id_Empresas",
+      "color": "#808080",
+      "id": "VIliNmqZUobB586LAao3f"
+    },
+    {
+      "startTableId": "0hMNZq3kqpx5z2yte-TwL",
+      "startFieldId": "r8IAu5l_ebogOeDhJVdSW",
+      "endTableId": "O6wyDWpQewsI_PylCuN31",
+      "endFieldId": "zHnpT-Rp7qnFIwWjsvDJK",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "r8IAu5l_ebogOeDhJVdSW",
+          "endFieldId": "zHnpT-Rp7qnFIwWjsvDJK"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "Set null",
+      "name": "fk_Almacenes_sucursal_id_Sucursales",
+      "color": "#808080",
+      "id": "XDowH4I6-VTjmPorwkpQY"
+    },
+    {
+      "startTableId": "0hMNZq3kqpx5z2yte-TwL",
+      "startFieldId": "W-sW5uiQwSdy8aEMdYZGc",
+      "endTableId": "J7Ykk-7Kz3QZAIyRRvG77",
+      "endFieldId": "T89epRav80oMUnP-UmCLu",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "W-sW5uiQwSdy8aEMdYZGc",
+          "endFieldId": "T89epRav80oMUnP-UmCLu"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "Restrict",
+      "name": "fk_Almacenes_direccion_id_Direcciones",
+      "color": "#808080",
+      "id": "ZipvTSGZ61CF84YCDpuoO"
+    },
+    {
+      "startTableId": "8xa9I9200k_aWEUC-DuxA",
+      "startFieldId": "9fcTBgK91GLEkp0FYiU03",
+      "endTableId": "8xa9I9200k_aWEUC-DuxA",
+      "endFieldId": "yT3XqhauzgQ7nzukxEGK8",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "9fcTBgK91GLEkp0FYiU03",
+          "endFieldId": "yT3XqhauzgQ7nzukxEGK8"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "Set null",
+      "name": "fk_Categorias_categoria_padre_id_Categorias",
+      "color": "#808080",
+      "id": "zCgze7GJhvFzMvWD6ylL_"
+    },
+    {
+      "startTableId": "pjmeVDHU9V7FnIc6cfSZ2",
+      "startFieldId": "2yLwVZEF27ncHblVA7NYQ",
+      "endTableId": "7kOA0EJG-gxYTimfZV-yB",
+      "endFieldId": "1UjBcyxIHNZsWUTbj4RNx",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "2yLwVZEF27ncHblVA7NYQ",
+          "endFieldId": "1UjBcyxIHNZsWUTbj4RNx"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "Cascade",
+      "name": "fk_Productos_tienda_id_Tiendas",
+      "color": "#808080",
+      "id": "OEro3-H8gn1OEqlgDlkHJ"
+    },
+    {
+      "startTableId": "pjmeVDHU9V7FnIc6cfSZ2",
+      "startFieldId": "VcQUSyt6qWM4Gvm34wz77",
+      "endTableId": "h-wDkwT7wKgftxeYqDnEe",
+      "endFieldId": "2nwahiYTcLzcEl76fo-9_",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "VcQUSyt6qWM4Gvm34wz77",
+          "endFieldId": "2nwahiYTcLzcEl76fo-9_"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "Set null",
+      "name": "fk_Productos_marca_id_Marcas",
+      "color": "#808080",
+      "id": "GjeNxq-2awaNfmYYDVUUe"
+    },
+    {
+      "startTableId": "gXPpuHZDq8ReAJb850_3E",
+      "startFieldId": "Rt80w8lWxOVlVbhkPGX1Y",
+      "endTableId": "pjmeVDHU9V7FnIc6cfSZ2",
+      "endFieldId": "IH77o6VDamtAV9GnNJ4a0",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "Rt80w8lWxOVlVbhkPGX1Y",
+          "endFieldId": "IH77o6VDamtAV9GnNJ4a0"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "Cascade",
+      "name": "fk_Productos_categorias_producto_id_Productos",
+      "color": "#808080",
+      "id": "BKq1NtgAJPJIrpYhZwq3p"
+    },
+    {
+      "startTableId": "gXPpuHZDq8ReAJb850_3E",
+      "startFieldId": "Hg5L4bddkmuGqIv3nAR5K",
+      "endTableId": "8xa9I9200k_aWEUC-DuxA",
+      "endFieldId": "yT3XqhauzgQ7nzukxEGK8",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "Hg5L4bddkmuGqIv3nAR5K",
+          "endFieldId": "yT3XqhauzgQ7nzukxEGK8"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "Restrict",
+      "name": "fk_Productos_categorias_categoria_id_Categorias",
+      "color": "#808080",
+      "id": "r9ZGF_hwHLNUUOkDdq7J8"
+    },
+    {
+      "startTableId": "BSTbfNUb7vfseqSSDZ_-a",
+      "startFieldId": "CUzBRJqc-Ph0ou2nj3iG8",
+      "endTableId": "pjmeVDHU9V7FnIc6cfSZ2",
+      "endFieldId": "IH77o6VDamtAV9GnNJ4a0",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "CUzBRJqc-Ph0ou2nj3iG8",
+          "endFieldId": "IH77o6VDamtAV9GnNJ4a0"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "Cascade",
+      "name": "fk_Productos_variantes_producto_id_Productos",
+      "color": "#808080",
+      "id": "gi5ZkpIqmpQbnzPy7mNO1"
+    },
+    {
+      "startTableId": "_YPikZcnEQUDuZAmw5SKh",
+      "startFieldId": "1ewtWlrEPJZvjCq6chhaq",
+      "endTableId": "pjmeVDHU9V7FnIc6cfSZ2",
+      "endFieldId": "IH77o6VDamtAV9GnNJ4a0",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "1ewtWlrEPJZvjCq6chhaq",
+          "endFieldId": "IH77o6VDamtAV9GnNJ4a0"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "Cascade",
+      "name": "fk_Productos_imagenes_producto_id_Productos",
+      "color": "#808080",
+      "id": "oRvXYJhdfj-A0E3Mib3K_"
+    },
+    {
+      "startTableId": "_YPikZcnEQUDuZAmw5SKh",
+      "startFieldId": "qRH5dhj2wH_TnMdaHYTYb",
+      "endTableId": "BSTbfNUb7vfseqSSDZ_-a",
+      "endFieldId": "4za9Jtnouu7f5TO0pYYrK",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "qRH5dhj2wH_TnMdaHYTYb",
+          "endFieldId": "4za9Jtnouu7f5TO0pYYrK"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "Set null",
+      "name": "fk_Productos_imagenes_variante_id_Productos_variantes",
+      "color": "#808080",
+      "id": "6bhD3UOvXcy8lKwEi2WIM"
+    },
+    {
+      "startTableId": "au6p3Yp5GyPUhs1tclg5f",
+      "startFieldId": "kj7-WtpGDzrEivaXx579A",
+      "endTableId": "BSTbfNUb7vfseqSSDZ_-a",
+      "endFieldId": "4za9Jtnouu7f5TO0pYYrK",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "kj7-WtpGDzrEivaXx579A",
+          "endFieldId": "4za9Jtnouu7f5TO0pYYrK"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "Cascade",
+      "name": "fk_Variantes_atributos_variante_id_Productos_variantes",
+      "color": "#808080",
+      "id": "jtpXbb9UnB_wc5Pt8jVuI"
+    },
+    {
+      "startTableId": "au6p3Yp5GyPUhs1tclg5f",
+      "startFieldId": "f2fPACL-HDFclYkn-oylA",
+      "endTableId": "lEzfbL52tkPZGe_6ZkhR4",
+      "endFieldId": "TheiYenS4AVn3HDE_z6UD",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "f2fPACL-HDFclYkn-oylA",
+          "endFieldId": "TheiYenS4AVn3HDE_z6UD"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "Restrict",
+      "name": "fk_Variantes_atributos_atributo_id_Atributos",
+      "color": "#808080",
+      "id": "19Xx3RTJ7WGqCRBWRmfnk"
+    },
+    {
+      "startTableId": "TYka7frTXto4yopE0miKZ",
+      "startFieldId": "nVIkcBS02IgcAN1aYz6-c",
+      "endTableId": "0hMNZq3kqpx5z2yte-TwL",
+      "endFieldId": "nY1F2RptS7TIcW9O9VaDl",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "nVIkcBS02IgcAN1aYz6-c",
+          "endFieldId": "nY1F2RptS7TIcW9O9VaDl"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "Cascade",
+      "name": "fk_Inventarios_almacen_id_Almacenes",
+      "color": "#808080",
+      "id": "uwfFytLJfIpXq5S8ZXrLC"
+    },
+    {
+      "startTableId": "TYka7frTXto4yopE0miKZ",
+      "startFieldId": "FOY28S_kehezGKCDJXhGj",
+      "endTableId": "BSTbfNUb7vfseqSSDZ_-a",
+      "endFieldId": "4za9Jtnouu7f5TO0pYYrK",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "FOY28S_kehezGKCDJXhGj",
+          "endFieldId": "4za9Jtnouu7f5TO0pYYrK"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "Cascade",
+      "name": "fk_Inventarios_variante_id_Productos_variantes",
+      "color": "#808080",
+      "id": "narFOH5PSYpeeHa5B-T9j"
+    },
+    {
+      "startTableId": "EByUz2DmMqUgwhnvL9N-6",
+      "startFieldId": "ljmAl-i6LT5H5BhzPjwcc",
+      "endTableId": "TYka7frTXto4yopE0miKZ",
+      "endFieldId": "bl-8_kT48_5i34y4XlsQ_",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "ljmAl-i6LT5H5BhzPjwcc",
+          "endFieldId": "bl-8_kT48_5i34y4XlsQ_"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "Restrict",
+      "name": "fk_Movimientos_inventario_inventario_id_Inventarios",
+      "color": "#808080",
+      "id": "ddbHo5t8Fkfy5tbgsdRTG"
+    },
+    {
+      "startTableId": "EByUz2DmMqUgwhnvL9N-6",
+      "startFieldId": "THAy5QHMKOC1QxgPc_A5f",
+      "endTableId": "0a_2aLwrMfaQ_IlGrUsQ6",
+      "endFieldId": "0f6CrD926cHs58c3Fv5vw",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "THAy5QHMKOC1QxgPc_A5f",
+          "endFieldId": "0f6CrD926cHs58c3Fv5vw"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "name": "fk_Movimientos_inventario_usuario_id_Usuarios",
+      "color": "#808080",
+      "id": "n_CjTb33qFamke8VPz5el"
+    },
+    {
+      "startTableId": "1NR49uc9zEewxl0P8_PHE",
+      "startFieldId": "Yf3ECKhmdw2RlfIv_PknU",
+      "endTableId": "0a_2aLwrMfaQ_IlGrUsQ6",
+      "endFieldId": "0f6CrD926cHs58c3Fv5vw",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "Yf3ECKhmdw2RlfIv_PknU",
+          "endFieldId": "0f6CrD926cHs58c3Fv5vw"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "Cascade",
+      "name": "fk_Carritos_usuario_id_Usuarios",
+      "color": "#808080",
+      "id": "1_xCwdcz_TImPd_0dBw2y"
+    },
+    {
+      "startTableId": "XJcryP6Xfg_oeMOijkqAU",
+      "startFieldId": "5RWl7F3_kB2_ZfR3tz-L-",
+      "endTableId": "1NR49uc9zEewxl0P8_PHE",
+      "endFieldId": "V7EtG7VeIkJTJMxH_8_jO",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "5RWl7F3_kB2_ZfR3tz-L-",
+          "endFieldId": "V7EtG7VeIkJTJMxH_8_jO"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "Cascade",
+      "name": "fk_Carritos_detalles_carrito_id_Carritos",
+      "color": "#808080",
+      "id": "apeegAFQfbDVCan91u1IO"
+    },
+    {
+      "startTableId": "XJcryP6Xfg_oeMOijkqAU",
+      "startFieldId": "LTpnUKxBRHrilmrpL7tYz",
+      "endTableId": "BSTbfNUb7vfseqSSDZ_-a",
+      "endFieldId": "4za9Jtnouu7f5TO0pYYrK",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "LTpnUKxBRHrilmrpL7tYz",
+          "endFieldId": "4za9Jtnouu7f5TO0pYYrK"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "Cascade",
+      "name": "fk_Carritos_detalles_variante_id_Productos_variantes",
+      "color": "#808080",
+      "id": "tOKpDWvd5HrEbB0EyqSOb"
+    },
+    {
+      "startTableId": "kv4XVA1dL0qmxQ5O4-xlp",
+      "startFieldId": "ggkOKRP3CieHtanzoh987",
+      "endTableId": "0a_2aLwrMfaQ_IlGrUsQ6",
+      "endFieldId": "0f6CrD926cHs58c3Fv5vw",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "ggkOKRP3CieHtanzoh987",
+          "endFieldId": "0f6CrD926cHs58c3Fv5vw"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "Cascade",
+      "name": "fk_Listas_deseos_usuario_id_Usuarios",
+      "color": "#808080",
+      "id": "1Kj9dJX0tzDm87JwftGus"
+    },
+    {
+      "startTableId": "kv4XVA1dL0qmxQ5O4-xlp",
+      "startFieldId": "w5D1YfpL3AQvhqCp1Rb2Y",
+      "endTableId": "BSTbfNUb7vfseqSSDZ_-a",
+      "endFieldId": "4za9Jtnouu7f5TO0pYYrK",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "w5D1YfpL3AQvhqCp1Rb2Y",
+          "endFieldId": "4za9Jtnouu7f5TO0pYYrK"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "name": "fk_Listas_deseos_variante_id_Productos_variantes",
+      "color": "#808080",
+      "id": "DTZ3pu1_CdHZ6aYg0VWyz"
+    },
+    {
+      "startTableId": "E4cCHP_Z1tNJBLgcZdko4",
+      "startFieldId": "rRQ3alHfsxrrj6uVqiQvK",
+      "endTableId": "7kOA0EJG-gxYTimfZV-yB",
+      "endFieldId": "1UjBcyxIHNZsWUTbj4RNx",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "rRQ3alHfsxrrj6uVqiQvK",
+          "endFieldId": "1UjBcyxIHNZsWUTbj4RNx"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "Cascade",
+      "name": "fk_Promociones_tienda_id_Tiendas",
+      "color": "#808080",
+      "id": "LopdD0Ov5GKwi-bXYcIT2"
+    },
+    {
+      "startTableId": "ee16_cwyBt37awcdC0ZTS",
+      "startFieldId": "7HAXCYToaEeuaglN8ABSV",
+      "endTableId": "0a_2aLwrMfaQ_IlGrUsQ6",
+      "endFieldId": "0f6CrD926cHs58c3Fv5vw",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "7HAXCYToaEeuaglN8ABSV",
+          "endFieldId": "0f6CrD926cHs58c3Fv5vw"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "Restrict",
+      "name": "fk_Pedidos_usuario_id_Usuarios",
+      "color": "#808080",
+      "id": "rB6A1er0D1FcxnB0Vcewj"
+    },
+    {
+      "startTableId": "ee16_cwyBt37awcdC0ZTS",
+      "startFieldId": "vqJYDxeUVDDwZg21QKTnD",
+      "endTableId": "GEUOhg0xw_FjEim0OokEK",
+      "endFieldId": "iIgu-Akpgxor9Ij8kpgKB",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "vqJYDxeUVDDwZg21QKTnD",
+          "endFieldId": "iIgu-Akpgxor9Ij8kpgKB"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "Restrict",
+      "name": "fk_Pedidos_estado_id_Estados_pedidos",
+      "color": "#808080",
+      "id": "CVmdUg6ufUj0kjyjwEZQM"
+    },
+    {
+      "startTableId": "ee16_cwyBt37awcdC0ZTS",
+      "startFieldId": "NEkn_FKeEjQ5aOHHc0Iz6",
+      "endTableId": "E4cCHP_Z1tNJBLgcZdko4",
+      "endFieldId": "kRgypxrLun2_W24ZTiM0L",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "NEkn_FKeEjQ5aOHHc0Iz6",
+          "endFieldId": "kRgypxrLun2_W24ZTiM0L"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "Set null",
+      "name": "fk_Pedidos_promocion_id_Promociones",
+      "color": "#808080",
+      "id": "pOdVdfVtf8Luo5_HkkQ1m"
+    },
+    {
+      "startTableId": "lmBaaTLE1sPoQKDMVqO1M",
+      "startFieldId": "F-tvKK7Ohnb0Nj5ziqpId",
+      "endTableId": "ee16_cwyBt37awcdC0ZTS",
+      "endFieldId": "TnkAfQ2DwOqYCyT4pXhb7",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "F-tvKK7Ohnb0Nj5ziqpId",
+          "endFieldId": "TnkAfQ2DwOqYCyT4pXhb7"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "Cascade",
+      "name": "fk_Pedidos_empresas_pedido_id_Pedidos",
+      "color": "#808080",
+      "id": "VO0GqgHYNff3uHoK7skGd"
+    },
+    {
+      "startTableId": "lmBaaTLE1sPoQKDMVqO1M",
+      "startFieldId": "Lri-E2HQ21BmotpGgJWWj",
+      "endTableId": "7kOA0EJG-gxYTimfZV-yB",
+      "endFieldId": "1UjBcyxIHNZsWUTbj4RNx",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "Lri-E2HQ21BmotpGgJWWj",
+          "endFieldId": "1UjBcyxIHNZsWUTbj4RNx"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "Restrict",
+      "name": "fk_Pedidos_empresas_tienda_id_Tiendas",
+      "color": "#808080",
+      "id": "HspU-fEqxPBVq8sEYlStu"
+    },
+    {
+      "startTableId": "lmBaaTLE1sPoQKDMVqO1M",
+      "startFieldId": "X2pgQWb5uI1R53DTp0Z6E",
+      "endTableId": "GEUOhg0xw_FjEim0OokEK",
+      "endFieldId": "iIgu-Akpgxor9Ij8kpgKB",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "X2pgQWb5uI1R53DTp0Z6E",
+          "endFieldId": "iIgu-Akpgxor9Ij8kpgKB"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "Restrict",
+      "name": "fk_Pedidos_empresas_estado_id_Estados_pedidos",
+      "color": "#808080",
+      "id": "T1P45OiCSju9BuJtWf4m9"
+    },
+    {
+      "startTableId": "lmBaaTLE1sPoQKDMVqO1M",
+      "startFieldId": "tc6hIJ3fKPkOL75RAVreD",
+      "endTableId": "E4cCHP_Z1tNJBLgcZdko4",
+      "endFieldId": "kRgypxrLun2_W24ZTiM0L",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "tc6hIJ3fKPkOL75RAVreD",
+          "endFieldId": "kRgypxrLun2_W24ZTiM0L"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "Set null",
+      "name": "fk_Pedidos_empresas_promocion_tienda_id_Promociones",
+      "color": "#808080",
+      "id": "ITaDThfYQoLesFnfAX2Jg"
+    },
+    {
+      "startTableId": "NJXyLcW2yHMB2iB2nxYuC",
+      "startFieldId": "372-LhiWvI31s5mKF4s2I",
+      "endTableId": "lmBaaTLE1sPoQKDMVqO1M",
+      "endFieldId": "RSsdBr-zRKuxAmE8SWA9y",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "372-LhiWvI31s5mKF4s2I",
+          "endFieldId": "RSsdBr-zRKuxAmE8SWA9y"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "Cascade",
+      "name": "fk_Pedidos_detalles_pedido_empresa_id_Pedidos_empresas",
+      "color": "#808080",
+      "id": "uWFfpHy812cQ5BnqfKIF0"
+    },
+    {
+      "startTableId": "NJXyLcW2yHMB2iB2nxYuC",
+      "startFieldId": "xDP20-nfVIFceFUM0XBfD",
+      "endTableId": "BSTbfNUb7vfseqSSDZ_-a",
+      "endFieldId": "4za9Jtnouu7f5TO0pYYrK",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "xDP20-nfVIFceFUM0XBfD",
+          "endFieldId": "4za9Jtnouu7f5TO0pYYrK"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "Restrict",
+      "name": "fk_Pedidos_detalles_variante_id_Productos_variantes",
+      "color": "#808080",
+      "id": "aP8oDjqZZib0Slk7ZnC0W"
+    },
+    {
+      "startTableId": "NJXyLcW2yHMB2iB2nxYuC",
+      "startFieldId": "CmIPz7iPr3nVltiq_ZDak",
+      "endTableId": "0hMNZq3kqpx5z2yte-TwL",
+      "endFieldId": "nY1F2RptS7TIcW9O9VaDl",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "CmIPz7iPr3nVltiq_ZDak",
+          "endFieldId": "nY1F2RptS7TIcW9O9VaDl"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "Set null",
+      "name": "fk_Pedidos_detalles_almacen_id_Almacenes",
+      "color": "#808080",
+      "id": "rzA5SHPUmUzidz4OirQ9v"
+    },
+    {
+      "startTableId": "1GovhfFljH6K9YqVR3gog",
+      "startFieldId": "L8-vOHHyjFNZ6kVf4uLsr",
+      "endTableId": "ee16_cwyBt37awcdC0ZTS",
+      "endFieldId": "TnkAfQ2DwOqYCyT4pXhb7",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "L8-vOHHyjFNZ6kVf4uLsr",
+          "endFieldId": "TnkAfQ2DwOqYCyT4pXhb7"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "Cascade",
+      "name": "fk_Historial_pedidos_pedido_id_Pedidos",
+      "color": "#808080",
+      "id": "OjjR0vO3FSZpLtQGObgxb"
+    },
+    {
+      "startTableId": "1GovhfFljH6K9YqVR3gog",
+      "startFieldId": "tsBrPRovO-ObnICPVx4sL",
+      "endTableId": "lmBaaTLE1sPoQKDMVqO1M",
+      "endFieldId": "RSsdBr-zRKuxAmE8SWA9y",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "tsBrPRovO-ObnICPVx4sL",
+          "endFieldId": "RSsdBr-zRKuxAmE8SWA9y"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "Cascade",
+      "name": "fk_Historial_pedidos_pedido_empresa_id_Pedidos_empresas",
+      "color": "#808080",
+      "id": "TKeSFQosI2xhHzYibyd4w"
+    },
+    {
+      "startTableId": "1GovhfFljH6K9YqVR3gog",
+      "startFieldId": "bSKE11ZlErW98zn5QLYE0",
+      "endTableId": "GEUOhg0xw_FjEim0OokEK",
+      "endFieldId": "iIgu-Akpgxor9Ij8kpgKB",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "bSKE11ZlErW98zn5QLYE0",
+          "endFieldId": "iIgu-Akpgxor9Ij8kpgKB"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "Restrict",
+      "name": "fk_Historial_pedidos_estado_anterior_id_Estados_pedidos",
+      "color": "#808080",
+      "id": "oHhedq8pt5ZvSW8ui-VAm"
+    },
+    {
+      "startTableId": "1GovhfFljH6K9YqVR3gog",
+      "startFieldId": "2Lv9EgwDGyHL1fWITKwtq",
+      "endTableId": "GEUOhg0xw_FjEim0OokEK",
+      "endFieldId": "iIgu-Akpgxor9Ij8kpgKB",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "2Lv9EgwDGyHL1fWITKwtq",
+          "endFieldId": "iIgu-Akpgxor9Ij8kpgKB"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "Restrict",
+      "name": "fk_Historial_pedidos_estado_nuevo_id_Estados_pedidos",
+      "color": "#808080",
+      "id": "hIUY-Dg5Zqs74IDDiLX94"
+    },
+    {
+      "startTableId": "1GovhfFljH6K9YqVR3gog",
+      "startFieldId": "qUl3SQcB2qzbhCqxS2rDr",
+      "endTableId": "0a_2aLwrMfaQ_IlGrUsQ6",
+      "endFieldId": "0f6CrD926cHs58c3Fv5vw",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "qUl3SQcB2qzbhCqxS2rDr",
+          "endFieldId": "0f6CrD926cHs58c3Fv5vw"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "Set null",
+      "name": "fk_Historial_pedidos_usuario_cambio_id_Usuarios",
+      "color": "#808080",
+      "id": "uivUd184EdEXypb-yzv7J"
+    },
+    {
+      "startTableId": "90aowc1eYouKDcU4lHOCw",
+      "startFieldId": "_Mi4QmsrFvGasu-3HcmAB",
+      "endTableId": "ee16_cwyBt37awcdC0ZTS",
+      "endFieldId": "TnkAfQ2DwOqYCyT4pXhb7",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "_Mi4QmsrFvGasu-3HcmAB",
+          "endFieldId": "TnkAfQ2DwOqYCyT4pXhb7"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "Restrict",
+      "name": "fk_Pagos_pedido_id_Pedidos",
+      "color": "#808080",
+      "id": "aZQUrMOmUK0SpsuSCbRJg"
+    },
+    {
+      "startTableId": "90aowc1eYouKDcU4lHOCw",
+      "startFieldId": "K-PLcufCbxc-CSR56bgWE",
+      "endTableId": "EY-3qdBLHbsWkaZBrDxYr",
+      "endFieldId": "f6ILgG5NDQerG5yxLSVdK",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "K-PLcufCbxc-CSR56bgWE",
+          "endFieldId": "f6ILgG5NDQerG5yxLSVdK"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "Restrict",
+      "name": "fk_Pagos_metodo_pago_id_Metodos_pago",
+      "color": "#808080",
+      "id": "CFkOmkYopog0KOGulUHUK"
+    },
+    {
+      "startTableId": "iUeQbrNKTmGR34UUzjIZI",
+      "startFieldId": "5Q-0WqnfnRLBwiTdusSLr",
+      "endTableId": "lmBaaTLE1sPoQKDMVqO1M",
+      "endFieldId": "RSsdBr-zRKuxAmE8SWA9y",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "5Q-0WqnfnRLBwiTdusSLr",
+          "endFieldId": "RSsdBr-zRKuxAmE8SWA9y"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "name": "fk_Envios_pedido_empresa_id_Pedidos_empresas",
+      "color": "#808080",
+      "id": "L35svsVRbeLoEEg8_DpTa"
+    },
+    {
+      "startTableId": "iUeQbrNKTmGR34UUzjIZI",
+      "startFieldId": "kJhyLrta0egyxJSRBTDmi",
+      "endTableId": "0hMNZq3kqpx5z2yte-TwL",
+      "endFieldId": "nY1F2RptS7TIcW9O9VaDl",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "kJhyLrta0egyxJSRBTDmi",
+          "endFieldId": "nY1F2RptS7TIcW9O9VaDl"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "name": "fk_Envios_almacen_origen_id_Almacenes",
+      "color": "#808080",
+      "id": "I_bNORKN6vlLydCo3UB5e"
+    },
+    {
+      "startTableId": "AitR0pOJsUjMOSF4b1c8H",
+      "startFieldId": "keXNmL1oRxLtdol76fqfY",
+      "endTableId": "iUeQbrNKTmGR34UUzjIZI",
+      "endFieldId": "Z0neQYWTBKYkF9_UAbWRK",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "keXNmL1oRxLtdol76fqfY",
+          "endFieldId": "Z0neQYWTBKYkF9_UAbWRK"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "Cascade",
+      "name": "fk_Seguimiento_envios_envio_id_Envios",
+      "color": "#808080",
+      "id": "qIMoyPyzz_RCcCDHajX4Y"
+    },
+    {
+      "startTableId": "bjBTYMeDAUntYADChDpX9",
+      "startFieldId": "HNzSyglaq1qrsuLs2gC1f",
+      "endTableId": "0a_2aLwrMfaQ_IlGrUsQ6",
+      "endFieldId": "0f6CrD926cHs58c3Fv5vw",
+      "cardinality": "many_to_one",
+      "fields": [
+        {
+          "startFieldId": "HNzSyglaq1qrsuLs2gC1f",
+          "endFieldId": "0f6CrD926cHs58c3Fv5vw"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "Set null",
+      "name": "fk_Auditorias_usuario_id_Usuarios",
+      "color": "#808080",
+      "id": "iiF6YNDjrC9brJenWMWiJ"
+    }
+  ],
+  "notes": [],
+  "subjectAreas": [],
+  "views": [],
+  "database": "postgresql",
+  "types": [],
+  "enums": [],
+  "title": "Database_Proyecto"
+}
