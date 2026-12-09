@@ -22,6 +22,471 @@ namespace Backend.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("Backend.Modules.PedidosPromociones.Entities.EstadoPedido", b =>
+                {
+                    b.Property<short>("EstadoId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("smallint")
+                        .HasColumnName("estado_id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<short>("EstadoId"));
+
+                    b.Property<string>("Ambito")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("ambito");
+
+                    b.Property<string>("Codigo")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)")
+                        .HasColumnName("codigo");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(60)
+                        .HasColumnType("character varying(60)")
+                        .HasColumnName("nombre");
+
+                    b.Property<short>("OrdenSecuencia")
+                        .HasColumnType("smallint")
+                        .HasColumnName("orden_secuencia");
+
+                    b.HasKey("EstadoId")
+                        .HasName("pk_estados_pedidos");
+
+                    b.HasIndex("Codigo")
+                        .IsUnique()
+                        .HasDatabaseName("uq_estados_pedidos_codigo");
+
+                    b.ToTable("estados_pedidos", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_estados_pedidos_ambito", "ambito IN ('GLOBAL', 'SUBPEDIDO', 'AMBOS')");
+                        });
+                });
+
+            modelBuilder.Entity("Backend.Modules.PedidosPromociones.Entities.HistorialPedido", b =>
+                {
+                    b.Property<long>("HistorialId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("historial_id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("HistorialId"));
+
+                    b.Property<string>("Comentario")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("comentario");
+
+                    b.Property<short?>("EstadoAnteriorId")
+                        .HasColumnType("smallint")
+                        .HasColumnName("estado_anterior_id");
+
+                    b.Property<short>("EstadoNuevoId")
+                        .HasColumnType("smallint")
+                        .HasColumnName("estado_nuevo_id");
+
+                    b.Property<DateTime>("FechaCambio")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("fecha_cambio")
+                        .HasDefaultValueSql("CURRENT_TIMESTAMP");
+
+                    b.Property<long?>("PedidoEmpresaId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("pedido_empresa_id");
+
+                    b.Property<long>("PedidoId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("pedido_id");
+
+                    b.Property<long?>("UsuarioCambioId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("usuario_cambio_id");
+
+                    b.HasKey("HistorialId")
+                        .HasName("pk_historial_pedidos");
+
+                    b.HasIndex("EstadoAnteriorId");
+
+                    b.HasIndex("EstadoNuevoId");
+
+                    b.HasIndex("PedidoEmpresaId");
+
+                    b.HasIndex("PedidoId");
+
+                    b.HasIndex("UsuarioCambioId");
+
+                    b.ToTable("historial_pedidos", (string)null);
+                });
+
+            modelBuilder.Entity("Backend.Modules.PedidosPromociones.Entities.Pedido", b =>
+                {
+                    b.Property<long>("PedidoId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("pedido_id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("PedidoId"));
+
+                    b.Property<decimal>("CostoEnvioTotal")
+                        .ValueGeneratedOnAdd()
+                        .HasPrecision(12, 2)
+                        .HasColumnType("numeric(12,2)")
+                        .HasDefaultValue(0.00m)
+                        .HasColumnName("costo_envio_total");
+
+                    b.Property<DateTime>("CreadoEn")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("creado_en")
+                        .HasDefaultValueSql("CURRENT_TIMESTAMP");
+
+                    b.Property<decimal>("DescuentoTotal")
+                        .ValueGeneratedOnAdd()
+                        .HasPrecision(12, 2)
+                        .HasColumnType("numeric(12,2)")
+                        .HasDefaultValue(0.00m)
+                        .HasColumnName("descuento_total");
+
+                    b.Property<string>("DireccionEnvio")
+                        .IsRequired()
+                        .HasColumnType("jsonb")
+                        .HasColumnName("direccion_envio");
+
+                    b.Property<short>("EstadoId")
+                        .HasColumnType("smallint")
+                        .HasColumnName("estado_id");
+
+                    b.Property<decimal>("ImpuestosTotal")
+                        .ValueGeneratedOnAdd()
+                        .HasPrecision(12, 2)
+                        .HasColumnType("numeric(12,2)")
+                        .HasDefaultValue(0.00m)
+                        .HasColumnName("impuestos_total");
+
+                    b.Property<string>("Moneda")
+                        .IsRequired()
+                        .HasMaxLength(3)
+                        .HasColumnType("char(3)")
+                        .HasColumnName("moneda")
+                        .IsFixedLength();
+
+                    b.Property<string>("NumeroPedido")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)")
+                        .HasColumnName("numero_pedido");
+
+                    b.Property<long?>("PromocionId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("promocion_id");
+
+                    b.Property<decimal>("Subtotal")
+                        .HasPrecision(12, 2)
+                        .HasColumnType("numeric(12,2)")
+                        .HasColumnName("subtotal");
+
+                    b.Property<decimal>("TotalGeneral")
+                        .HasPrecision(12, 2)
+                        .HasColumnType("numeric(12,2)")
+                        .HasColumnName("total_general");
+
+                    b.Property<long>("UsuarioId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("usuario_id");
+
+                    b.HasKey("PedidoId")
+                        .HasName("pk_pedidos");
+
+                    b.HasIndex("EstadoId");
+
+                    b.HasIndex("NumeroPedido")
+                        .IsUnique()
+                        .HasDatabaseName("uq_pedidos_numero_pedido");
+
+                    b.HasIndex("PromocionId");
+
+                    b.HasIndex("UsuarioId");
+
+                    b.ToTable("pedidos", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_pedidos_costo_envio_total", "costo_envio_total >= 0");
+
+                            t.HasCheckConstraint("ck_pedidos_descuento_total", "descuento_total >= 0");
+
+                            t.HasCheckConstraint("ck_pedidos_impuestos_total", "impuestos_total >= 0");
+
+                            t.HasCheckConstraint("ck_pedidos_subtotal", "subtotal >= 0");
+
+                            t.HasCheckConstraint("ck_pedidos_total_general", "total_general >= 0");
+                        });
+                });
+
+            modelBuilder.Entity("Backend.Modules.PedidosPromociones.Entities.PedidoDetalle", b =>
+                {
+                    b.Property<long>("PedidoDetalleId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("pedido_detalle_id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("PedidoDetalleId"));
+
+                    b.Property<long?>("AlmacenId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("almacen_id");
+
+                    b.Property<int>("Cantidad")
+                        .HasColumnType("integer")
+                        .HasColumnName("cantidad");
+
+                    b.Property<decimal>("DescuentoLinea")
+                        .ValueGeneratedOnAdd()
+                        .HasPrecision(12, 2)
+                        .HasColumnType("numeric(12,2)")
+                        .HasDefaultValue(0.00m)
+                        .HasColumnName("descuento_linea");
+
+                    b.Property<decimal>("ImpuestoLinea")
+                        .ValueGeneratedOnAdd()
+                        .HasPrecision(12, 2)
+                        .HasColumnType("numeric(12,2)")
+                        .HasDefaultValue(0.00m)
+                        .HasColumnName("impuesto_linea");
+
+                    b.Property<string>("NombreProducto")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("nombre_producto");
+
+                    b.Property<long>("PedidoEmpresaId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("pedido_empresa_id");
+
+                    b.Property<decimal>("PrecioUnitario")
+                        .HasPrecision(12, 2)
+                        .HasColumnType("numeric(12,2)")
+                        .HasColumnName("precio_unitario");
+
+                    b.Property<string>("Sku")
+                        .IsRequired()
+                        .HasMaxLength(60)
+                        .HasColumnType("character varying(60)")
+                        .HasColumnName("sku");
+
+                    b.Property<decimal>("SubtotalLinea")
+                        .HasPrecision(12, 2)
+                        .HasColumnType("numeric(12,2)")
+                        .HasColumnName("subtotal_linea");
+
+                    b.Property<long>("VarianteId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("variante_id");
+
+                    b.HasKey("PedidoDetalleId")
+                        .HasName("pk_pedidos_detalles");
+
+                    b.HasIndex("AlmacenId")
+                        .HasDatabaseName("ix_pedidos_detalles_almacen_id");
+
+                    b.HasIndex("PedidoEmpresaId");
+
+                    b.HasIndex("VarianteId")
+                        .HasDatabaseName("ix_pedidos_detalles_variante_id");
+
+                    b.ToTable("pedidos_detalles", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_pedidos_detalles_cantidad", "cantidad > 0");
+
+                            t.HasCheckConstraint("ck_pedidos_detalles_precio_unitario", "precio_unitario >= 0");
+                        });
+                });
+
+            modelBuilder.Entity("Backend.Modules.PedidosPromociones.Entities.PedidoEmpresa", b =>
+                {
+                    b.Property<long>("PedidoEmpresaId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("pedido_empresa_id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("PedidoEmpresaId"));
+
+                    b.Property<decimal>("CostoEnvio")
+                        .ValueGeneratedOnAdd()
+                        .HasPrecision(12, 2)
+                        .HasColumnType("numeric(12,2)")
+                        .HasDefaultValue(0.00m)
+                        .HasColumnName("costo_envio");
+
+                    b.Property<DateTime>("CreadoEn")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("creado_en")
+                        .HasDefaultValueSql("CURRENT_TIMESTAMP");
+
+                    b.Property<decimal>("Descuento")
+                        .ValueGeneratedOnAdd()
+                        .HasPrecision(12, 2)
+                        .HasColumnType("numeric(12,2)")
+                        .HasDefaultValue(0.00m)
+                        .HasColumnName("descuento");
+
+                    b.Property<short>("EstadoId")
+                        .HasColumnType("smallint")
+                        .HasColumnName("estado_id");
+
+                    b.Property<decimal>("Impuestos")
+                        .ValueGeneratedOnAdd()
+                        .HasPrecision(12, 2)
+                        .HasColumnType("numeric(12,2)")
+                        .HasDefaultValue(0.00m)
+                        .HasColumnName("impuestos");
+
+                    b.Property<decimal>("MontoComision")
+                        .HasPrecision(12, 2)
+                        .HasColumnType("numeric(12,2)")
+                        .HasColumnName("monto_comision");
+
+                    b.Property<decimal>("MontoNetoEmpresa")
+                        .HasPrecision(12, 2)
+                        .HasColumnType("numeric(12,2)")
+                        .HasColumnName("monto_neto_empresa");
+
+                    b.Property<long>("PedidoId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("pedido_id");
+
+                    b.Property<decimal>("PorcentajeComisionAplicado")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("numeric(5,2)")
+                        .HasColumnName("porcentaje_comision_aplicado");
+
+                    b.Property<long?>("PromocionTiendaId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("promocion_tienda_id");
+
+                    b.Property<decimal>("Subtotal")
+                        .HasPrecision(12, 2)
+                        .HasColumnType("numeric(12,2)")
+                        .HasColumnName("subtotal");
+
+                    b.Property<long>("TiendaId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("tienda_id");
+
+                    b.Property<decimal>("TotalSubpedido")
+                        .HasPrecision(12, 2)
+                        .HasColumnType("numeric(12,2)")
+                        .HasColumnName("total_subpedido");
+
+                    b.HasKey("PedidoEmpresaId")
+                        .HasName("pk_pedidos_empresas");
+
+                    b.HasIndex("EstadoId");
+
+                    b.HasIndex("PromocionTiendaId");
+
+                    b.HasIndex("TiendaId")
+                        .HasDatabaseName("ix_pedidos_empresas_tienda_id");
+
+                    b.HasIndex("PedidoId", "TiendaId")
+                        .IsUnique()
+                        .HasDatabaseName("uq_pedidos_empresas_pedido_tienda");
+
+                    b.ToTable("pedidos_empresas", (string)null);
+                });
+
+            modelBuilder.Entity("Backend.Modules.PedidosPromociones.Entities.Promocion", b =>
+                {
+                    b.Property<long>("PromocionId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("promocion_id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("PromocionId"));
+
+                    b.Property<bool>("Activa")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(true)
+                        .HasColumnName("activa");
+
+                    b.Property<string>("CodigoCupon")
+                        .HasMaxLength(40)
+                        .HasColumnType("character varying(40)")
+                        .HasColumnName("codigo_cupon");
+
+                    b.Property<DateTime>("FechaFin")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("fecha_fin");
+
+                    b.Property<DateTime>("FechaInicio")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("fecha_inicio");
+
+                    b.Property<decimal?>("MontoMinimoCompra")
+                        .ValueGeneratedOnAdd()
+                        .HasPrecision(12, 2)
+                        .HasColumnType("numeric(12,2)")
+                        .HasDefaultValue(0.00m)
+                        .HasColumnName("monto_minimo_compra");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("character varying(120)")
+                        .HasColumnName("nombre");
+
+                    b.Property<long?>("TiendaId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("tienda_id");
+
+                    b.Property<string>("TipoDescuento")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("tipo_descuento");
+
+                    b.Property<int>("UsosActuales")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(0)
+                        .HasColumnName("usos_actuales");
+
+                    b.Property<int?>("UsosMaximos")
+                        .HasColumnType("integer")
+                        .HasColumnName("usos_maximos");
+
+                    b.Property<decimal>("ValorDescuento")
+                        .HasPrecision(12, 2)
+                        .HasColumnType("numeric(12,2)")
+                        .HasColumnName("valor_descuento");
+
+                    b.HasKey("PromocionId")
+                        .HasName("pk_promociones");
+
+                    b.HasIndex("CodigoCupon")
+                        .IsUnique()
+                        .HasDatabaseName("uq_promociones_codigo_cupon");
+
+                    b.HasIndex("TiendaId")
+                        .HasDatabaseName("ix_promociones_tienda_id");
+
+                    b.ToTable("promociones", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_promociones_fecha_fin", "fecha_fin > fecha_inicio");
+
+                            t.HasCheckConstraint("ck_promociones_monto_minimo_compra", "monto_minimo_compra >= 0");
+
+                            t.HasCheckConstraint("ck_promociones_tipo_descuento", "tipo_descuento IN ('PORCENTAJE', 'MONTO_FIJO', 'ENVIO_GRATIS')");
+
+                            t.HasCheckConstraint("ck_promociones_valor_descuento", "valor_descuento >= 0");
+                        });
+                });
+
             modelBuilder.Entity("Backend.Modules.UsuariosSeguridad.Entities.Auditoria", b =>
                 {
                     b.Property<long>("AuditoriaId")
@@ -367,6 +832,121 @@ namespace Backend.Migrations
                     b.ToTable("usuarios_roles", (string)null);
                 });
 
+            modelBuilder.Entity("Backend.Modules.PedidosPromociones.Entities.HistorialPedido", b =>
+                {
+                    b.HasOne("Backend.Modules.PedidosPromociones.Entities.EstadoPedido", "EstadoAnterior")
+                        .WithMany("HistorialesEstadoAnterior")
+                        .HasForeignKey("EstadoAnteriorId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_historial_pedidos_estado_anterior_id");
+
+                    b.HasOne("Backend.Modules.PedidosPromociones.Entities.EstadoPedido", "EstadoNuevo")
+                        .WithMany("HistorialesEstadoNuevo")
+                        .HasForeignKey("EstadoNuevoId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_historial_pedidos_estado_nuevo_id");
+
+                    b.HasOne("Backend.Modules.PedidosPromociones.Entities.PedidoEmpresa", "PedidoEmpresa")
+                        .WithMany("HistorialPedidos")
+                        .HasForeignKey("PedidoEmpresaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .HasConstraintName("fk_historial_pedidos_pedido_empresa_id");
+
+                    b.HasOne("Backend.Modules.PedidosPromociones.Entities.Pedido", "Pedido")
+                        .WithMany("HistorialPedidos")
+                        .HasForeignKey("PedidoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_historial_pedidos_pedido_id");
+
+                    b.HasOne("Backend.Modules.UsuariosSeguridad.Entities.Usuario", "UsuarioCambio")
+                        .WithMany()
+                        .HasForeignKey("UsuarioCambioId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_historial_pedidos_usuario_cambio_id");
+
+                    b.Navigation("EstadoAnterior");
+
+                    b.Navigation("EstadoNuevo");
+
+                    b.Navigation("Pedido");
+
+                    b.Navigation("PedidoEmpresa");
+
+                    b.Navigation("UsuarioCambio");
+                });
+
+            modelBuilder.Entity("Backend.Modules.PedidosPromociones.Entities.Pedido", b =>
+                {
+                    b.HasOne("Backend.Modules.PedidosPromociones.Entities.EstadoPedido", "Estado")
+                        .WithMany("Pedidos")
+                        .HasForeignKey("EstadoId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_pedidos_estado_id");
+
+                    b.HasOne("Backend.Modules.PedidosPromociones.Entities.Promocion", "Promocion")
+                        .WithMany("Pedidos")
+                        .HasForeignKey("PromocionId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_pedidos_promocion_id");
+
+                    b.HasOne("Backend.Modules.UsuariosSeguridad.Entities.Usuario", "Usuario")
+                        .WithMany()
+                        .HasForeignKey("UsuarioId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_pedidos_usuario_id");
+
+                    b.Navigation("Estado");
+
+                    b.Navigation("Promocion");
+
+                    b.Navigation("Usuario");
+                });
+
+            modelBuilder.Entity("Backend.Modules.PedidosPromociones.Entities.PedidoDetalle", b =>
+                {
+                    b.HasOne("Backend.Modules.PedidosPromociones.Entities.PedidoEmpresa", "PedidoEmpresa")
+                        .WithMany("Detalles")
+                        .HasForeignKey("PedidoEmpresaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_pedidos_detalles_pedido_empresa_id");
+
+                    b.Navigation("PedidoEmpresa");
+                });
+
+            modelBuilder.Entity("Backend.Modules.PedidosPromociones.Entities.PedidoEmpresa", b =>
+                {
+                    b.HasOne("Backend.Modules.PedidosPromociones.Entities.EstadoPedido", "Estado")
+                        .WithMany("PedidosEmpresas")
+                        .HasForeignKey("EstadoId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_pedidos_empresas_estado_id");
+
+                    b.HasOne("Backend.Modules.PedidosPromociones.Entities.Pedido", "Pedido")
+                        .WithMany("PedidosEmpresas")
+                        .HasForeignKey("PedidoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_pedidos_empresas_pedido_id");
+
+                    b.HasOne("Backend.Modules.PedidosPromociones.Entities.Promocion", "PromocionTienda")
+                        .WithMany("PedidosEmpresas")
+                        .HasForeignKey("PromocionTiendaId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_pedidos_empresas_promocion_tienda_id");
+
+                    b.Navigation("Estado");
+
+                    b.Navigation("Pedido");
+
+                    b.Navigation("PromocionTienda");
+                });
+
             modelBuilder.Entity("Backend.Modules.UsuariosSeguridad.Entities.Auditoria", b =>
                 {
                     b.HasOne("Backend.Modules.UsuariosSeguridad.Entities.Usuario", "Usuario")
@@ -429,6 +1009,38 @@ namespace Backend.Migrations
                     b.Navigation("Rol");
 
                     b.Navigation("Usuario");
+                });
+
+            modelBuilder.Entity("Backend.Modules.PedidosPromociones.Entities.EstadoPedido", b =>
+                {
+                    b.Navigation("HistorialesEstadoAnterior");
+
+                    b.Navigation("HistorialesEstadoNuevo");
+
+                    b.Navigation("Pedidos");
+
+                    b.Navigation("PedidosEmpresas");
+                });
+
+            modelBuilder.Entity("Backend.Modules.PedidosPromociones.Entities.Pedido", b =>
+                {
+                    b.Navigation("HistorialPedidos");
+
+                    b.Navigation("PedidosEmpresas");
+                });
+
+            modelBuilder.Entity("Backend.Modules.PedidosPromociones.Entities.PedidoEmpresa", b =>
+                {
+                    b.Navigation("Detalles");
+
+                    b.Navigation("HistorialPedidos");
+                });
+
+            modelBuilder.Entity("Backend.Modules.PedidosPromociones.Entities.Promocion", b =>
+                {
+                    b.Navigation("Pedidos");
+
+                    b.Navigation("PedidosEmpresas");
                 });
 
             modelBuilder.Entity("Backend.Modules.UsuariosSeguridad.Entities.Permiso", b =>
