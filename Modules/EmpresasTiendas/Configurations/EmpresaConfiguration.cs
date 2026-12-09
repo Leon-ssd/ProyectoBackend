@@ -1,6 +1,6 @@
+using Backend.Modules.EmpresasTiendas.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using Backend.Modules.EmpresasTiendas.Entities;
 
 namespace Backend.Modules.EmpresasTiendas.Configurations;
 
@@ -18,23 +18,56 @@ public class EmpresaConfiguration : IEntityTypeConfiguration<Empresa>
                 "tasa_comision_base >= 0 AND tasa_comision_base <= 100");
         });
 
-        builder.HasKey(e => e.EmpresaId);
+        builder.HasKey(e => e.EmpresaId)
+            .HasName("pk_empresas");
 
-        builder.Property(e => e.RazonSocial).HasMaxLength(200).IsRequired();
-        builder.Property(e => e.NombreComercial).HasMaxLength(150).IsRequired();
+        builder.Property(e => e.EmpresaId)
+            .HasColumnName("empresa_id")
+            .ValueGeneratedOnAdd();
 
-        builder.Property(e => e.IdentificacionFiscal).HasMaxLength(30).IsRequired();
-        builder.HasIndex(e => e.IdentificacionFiscal).IsUnique();
+        builder.Property(e => e.RazonSocial)
+            .HasColumnName("razon_social")
+            .HasMaxLength(200)
+            .IsRequired();
 
-        builder.Property(e => e.EmailCorporativo).HasMaxLength(150).IsRequired();
-        builder.Property(e => e.TelefonoCorporativo).HasMaxLength(25);
+        builder.Property(e => e.NombreComercial)
+            .HasColumnName("nombre_comercial")
+            .HasMaxLength(150)
+            .IsRequired();
 
-        builder.Property(e => e.EstadoVerificacion).HasMaxLength(20).HasDefaultValue("PENDIENTE");
+        builder.Property(e => e.IdentificacionFiscal)
+            .HasColumnName("identificacion_fiscal")
+            .HasMaxLength(30)
+            .IsRequired();
+
+        builder.HasIndex(e => e.IdentificacionFiscal)
+            .IsUnique()
+            .HasDatabaseName("uq_empresas_identificacion_fiscal");
+
+        builder.Property(e => e.EmailCorporativo)
+            .HasColumnName("email_corporativo")
+            .HasMaxLength(150)
+            .IsRequired();
+
+        builder.Property(e => e.TelefonoCorporativo)
+            .HasColumnName("telefono_corporativo")
+            .HasMaxLength(25);
+
+        builder.Property(e => e.EstadoVerificacion)
+            .HasColumnName("estado_verificacion")
+            .HasMaxLength(20)
+            .IsRequired()
+            .HasDefaultValue("PENDIENTE");
 
         builder.Property(e => e.TasaComisionBase)
+            .HasColumnName("tasa_comision_base")
             .HasPrecision(5, 2)
+            .IsRequired()
             .HasDefaultValue(10.00m);
 
-        builder.Property(e => e.CreadoEn).HasDefaultValueSql("CURRENT_TIMESTAMP");
+        builder.Property(e => e.CreadoEn)
+            .HasColumnName("creado_en")
+            .IsRequired()
+            .HasDefaultValueSql("CURRENT_TIMESTAMP");
     }
 }
