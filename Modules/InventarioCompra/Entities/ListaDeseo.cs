@@ -10,5 +10,4 @@ public class ListaDeseo
     public DateTime CreadoEn { get; set; } = DateTime.UtcNow;
 
     public Usuario Usuario { get; set; } = null!;
-    public ProductoVariante Variante { get; set; } = null!;
 }

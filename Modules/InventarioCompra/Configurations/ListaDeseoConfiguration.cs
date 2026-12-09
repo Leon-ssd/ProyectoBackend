@@ -40,10 +40,6 @@ public class ListaDeseoConfiguration : IEntityTypeConfiguration<ListaDeseo>
             .HasConstraintName("fk_listas_deseos_usuario_id")
             .OnDelete(DeleteBehavior.Cascade);
 
-        builder.HasOne(x => x.Variante)
-            .WithMany()
-            .HasForeignKey(x => x.VarianteId)
-            .HasConstraintName("fk_listas_deseos_variante_id")
-            .OnDelete(DeleteBehavior.Cascade);
+        
     }
 }

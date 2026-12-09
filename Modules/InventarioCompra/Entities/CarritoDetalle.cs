@@ -9,5 +9,4 @@ public class CarritoDetalle
     public DateTime AgregadoEn { get; set; } = DateTime.UtcNow;
 
     public Carrito Carrito { get; set; } = null!;
-    public ProductoVariante Variante { get; set; } = null!;
 }
