@@ -310,6 +310,415 @@ namespace Backend.Migrations
                     b.ToTable("sucursales", (string)null);
                 });
 
+            modelBuilder.Entity("Backend.Modules.InventarioCompra.Entities.Carrito", b =>
+                {
+                    b.Property<long>("CarritoId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("carrito_id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("CarritoId"));
+
+                    b.Property<DateTime>("ActualizadoEn")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("actualizado_en");
+
+                    b.Property<DateTime>("CreadoEn")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("creado_en")
+                        .HasDefaultValueSql("CURRENT_TIMESTAMP");
+
+                    b.Property<string>("Estado")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("estado");
+
+                    b.Property<string>("TokenSesion")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("character varying(120)")
+                        .HasColumnName("token_sesion");
+
+                    b.Property<long?>("UsuarioId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("usuario_id");
+
+                    b.HasKey("CarritoId")
+                        .HasName("pk_carritos");
+
+                    b.HasIndex("TokenSesion")
+                        .IsUnique()
+                        .HasDatabaseName("uq_carritos_token_sesion");
+
+                    b.HasIndex("UsuarioId");
+
+                    b.ToTable("carritos", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_carritos_estado", "estado IN ('ACTIVO', 'CONVERTIDO', 'ABANDONADO')");
+                        });
+                });
+
+            modelBuilder.Entity("Backend.Modules.InventarioCompra.Entities.CarritoDetalle", b =>
+                {
+                    b.Property<long>("CarritoDetalleId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("carrito_detalle_id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("CarritoDetalleId"));
+
+                    b.Property<DateTime>("AgregadoEn")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("agregado_en")
+                        .HasDefaultValueSql("CURRENT_TIMESTAMP");
+
+                    b.Property<int>("Cantidad")
+                        .HasColumnType("integer")
+                        .HasColumnName("cantidad");
+
+                    b.Property<long>("CarritoId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("carrito_id");
+
+                    b.Property<long>("VarianteId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("variante_id");
+
+                    b.HasKey("CarritoDetalleId")
+                        .HasName("pk_carritos_detalles");
+
+                    b.HasIndex("CarritoId", "VarianteId")
+                        .IsUnique()
+                        .HasDatabaseName("uq_carritos_detalles_carrito_variante");
+
+                    b.ToTable("carritos_detalles", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_carritos_detalles_cantidad", "cantidad > 0");
+                        });
+                });
+
+            modelBuilder.Entity("Backend.Modules.InventarioCompra.Entities.ListaDeseo", b =>
+                {
+                    b.Property<long>("ListaDeseoId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("lista_deseo_id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("ListaDeseoId"));
+
+                    b.Property<DateTime>("CreadoEn")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("creado_en")
+                        .HasDefaultValueSql("CURRENT_TIMESTAMP");
+
+                    b.Property<long>("UsuarioId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("usuario_id");
+
+                    b.Property<long>("VarianteId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("variante_id");
+
+                    b.HasKey("ListaDeseoId")
+                        .HasName("pk_listas_deseos");
+
+                    b.HasIndex("UsuarioId", "VarianteId")
+                        .IsUnique()
+                        .HasDatabaseName("uq_listas_deseos_usuario_variante");
+
+                    b.ToTable("listas_deseos", (string)null);
+                });
+
+            modelBuilder.Entity("Backend.Modules.PagosEnvios.Entities.Auditoria", b =>
+                {
+                    b.Property<long>("AuditoriaId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("auditoria_id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("AuditoriaId"));
+
+                    b.Property<string>("Accion")
+                        .IsRequired()
+                        .HasMaxLength(15)
+                        .HasColumnType("character varying(15)")
+                        .HasColumnName("accion");
+
+                    b.Property<string>("DatosAnteriores")
+                        .HasColumnType("jsonb")
+                        .HasColumnName("datos_anteriores");
+
+                    b.Property<string>("DatosNuevos")
+                        .HasColumnType("jsonb")
+                        .HasColumnName("datos_nuevos");
+
+                    b.Property<DateTime>("FechaEvento")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("fecha_evento")
+                        .HasDefaultValueSql("CURRENT_TIMESTAMP");
+
+                    b.Property<string>("IpOrigen")
+                        .HasMaxLength(45)
+                        .HasColumnType("character varying(45)")
+                        .HasColumnName("ip_origen");
+
+                    b.Property<string>("RegistroId")
+                        .IsRequired()
+                        .HasMaxLength(60)
+                        .HasColumnType("character varying(60)")
+                        .HasColumnName("registro_id");
+
+                    b.Property<string>("TablaAfectada")
+                        .IsRequired()
+                        .HasMaxLength(60)
+                        .HasColumnType("character varying(60)")
+                        .HasColumnName("tabla_afectada");
+
+                    b.Property<string>("UserAgent")
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)")
+                        .HasColumnName("user_agent");
+
+                    b.Property<long?>("UsuarioId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("usuario_id");
+
+                    b.HasKey("AuditoriaId");
+
+                    b.HasIndex("UsuarioId");
+
+                    b.ToTable("auditoria", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_auditoria_accion", "accion IN ('INSERT', 'UPDATE', 'DELETE')");
+                        });
+                });
+
+            modelBuilder.Entity("Backend.Modules.PagosEnvios.Entities.Envio", b =>
+                {
+                    b.Property<long>("EnvioId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("envio_id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("EnvioId"));
+
+                    b.Property<long?>("AlmacenOrigenId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("almacen_origen_id");
+
+                    b.Property<decimal>("CostoEnvio")
+                        .ValueGeneratedOnAdd()
+                        .HasPrecision(12, 2)
+                        .HasColumnType("numeric(12,2)")
+                        .HasDefaultValue(0.00m)
+                        .HasColumnName("costo_envio");
+
+                    b.Property<string>("EstadoEnvio")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)")
+                        .HasDefaultValue("PENDIENTE")
+                        .HasColumnName("estado_envio");
+
+                    b.Property<DateTime?>("FechaDespacho")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("fecha_despacho");
+
+                    b.Property<DateTime?>("FechaEntregaReal")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("fecha_entrega_real");
+
+                    b.Property<DateOnly?>("FechaEstimadaEntrega")
+                        .HasColumnType("date")
+                        .HasColumnName("fecha_estimada_entrega");
+
+                    b.Property<string>("NumeroGuia")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("numero_guia");
+
+                    b.Property<long>("PedidoEmpresaId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("pedido_empresa_id");
+
+                    b.Property<string>("Transportadora")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("character varying(80)")
+                        .HasColumnName("transportadora");
+
+                    b.Property<string>("UrlRastreo")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("url_rastreo");
+
+                    b.HasKey("EnvioId");
+
+                    b.HasIndex("AlmacenOrigenId");
+
+                    b.ToTable("envios", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_envios_costo_envio", "costo_envio >= 0");
+
+                            t.HasCheckConstraint("CK_envios_estado_envio", "estado_envio IN ('PENDIENTE', 'ETIQUETA_CREADA', 'EN_TRANSITO', 'ENTREGADO', 'DEVUELTO')");
+                        });
+                });
+
+            modelBuilder.Entity("Backend.Modules.PagosEnvios.Entities.MetodoPago", b =>
+                {
+                    b.Property<short>("MetodoPagoId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("smallint")
+                        .HasColumnName("metodo_pago_id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<short>("MetodoPagoId"));
+
+                    b.Property<bool>("Activo")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(true)
+                        .HasColumnName("activo");
+
+                    b.Property<string>("Codigo")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)")
+                        .HasColumnName("codigo");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("character varying(80)")
+                        .HasColumnName("nombre");
+
+                    b.Property<string>("Proveedor")
+                        .IsRequired()
+                        .HasMaxLength(60)
+                        .HasColumnType("character varying(60)")
+                        .HasColumnName("proveedor");
+
+                    b.HasKey("MetodoPagoId");
+
+                    b.HasIndex("Codigo")
+                        .IsUnique();
+
+                    b.ToTable("metodos_pago", (string)null);
+                });
+
+            modelBuilder.Entity("Backend.Modules.PagosEnvios.Entities.Pago", b =>
+                {
+                    b.Property<long>("PagoId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("pago_id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("PagoId"));
+
+                    b.Property<string>("EstadoPago")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasDefaultValue("PENDIENTE")
+                        .HasColumnName("estado_pago");
+
+                    b.Property<DateTime>("FechaPago")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("fecha_pago")
+                        .HasDefaultValueSql("CURRENT_TIMESTAMP");
+
+                    b.Property<short>("MetodoPagoId")
+                        .HasColumnType("smallint")
+                        .HasColumnName("metodo_pago_id");
+
+                    b.Property<string>("Moneda")
+                        .IsRequired()
+                        .HasColumnType("char(3)")
+                        .HasColumnName("moneda");
+
+                    b.Property<decimal>("Monto")
+                        .HasPrecision(12, 2)
+                        .HasColumnType("numeric(12,2)")
+                        .HasColumnName("monto");
+
+                    b.Property<long>("PedidoId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("pedido_id");
+
+                    b.Property<string>("RespuestaPasarela")
+                        .HasColumnType("jsonb")
+                        .HasColumnName("respuesta_pasarela");
+
+                    b.Property<string>("TransaccionExternaId")
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)")
+                        .HasColumnName("transaccion_externa_id");
+
+                    b.HasKey("PagoId");
+
+                    b.HasIndex("MetodoPagoId");
+
+                    b.HasIndex("PedidoId");
+
+                    b.HasIndex("TransaccionExternaId")
+                        .IsUnique();
+
+                    b.ToTable("pagos", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_pagos_estado_pago", "estado_pago IN ('PENDIENTE', 'AUTORIZADO', 'CAPTURADO', 'FALLIDO', 'REEMBOLSADO')");
+
+                            t.HasCheckConstraint("CK_pagos_monto", "monto > 0");
+                        });
+                });
+
+            modelBuilder.Entity("Backend.Modules.PagosEnvios.Entities.SeguimientoEnvio", b =>
+                {
+                    b.Property<long>("SeguimientoId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("seguimiento_id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("SeguimientoId"));
+
+                    b.Property<string>("Descripcion")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("character varying(300)")
+                        .HasColumnName("descripcion");
+
+                    b.Property<long>("EnvioId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("envio_id");
+
+                    b.Property<string>("Estado")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("estado");
+
+                    b.Property<DateTime>("FechaEvento")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("fecha_evento");
+
+                    b.Property<string>("Ubicacion")
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)")
+                        .HasColumnName("ubicacion");
+
+                    b.HasKey("SeguimientoId");
+
+                    b.HasIndex("EnvioId");
+
+                    b.ToTable("seguimiento_envios", (string)null);
+                });
+
             modelBuilder.Entity("Backend.Modules.PedidosPromociones.Entities.EstadoPedido", b =>
                 {
                     b.Property<short>("EstadoId")
@@ -1220,6 +1629,81 @@ namespace Backend.Migrations
                     b.Navigation("Empresa");
                 });
 
+            modelBuilder.Entity("Backend.Modules.InventarioCompra.Entities.Carrito", b =>
+                {
+                    b.HasOne("Backend.Modules.UsuariosSeguridad.Entities.Usuario", "Usuario")
+                        .WithMany()
+                        .HasForeignKey("UsuarioId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .HasConstraintName("fk_carritos_usuario_id");
+
+                    b.Navigation("Usuario");
+                });
+
+            modelBuilder.Entity("Backend.Modules.InventarioCompra.Entities.CarritoDetalle", b =>
+                {
+                    b.HasOne("Backend.Modules.InventarioCompra.Entities.Carrito", "Carrito")
+                        .WithMany("Detalles")
+                        .HasForeignKey("CarritoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_carritos_detalles_carrito_id");
+
+                    b.Navigation("Carrito");
+                });
+
+            modelBuilder.Entity("Backend.Modules.InventarioCompra.Entities.ListaDeseo", b =>
+                {
+                    b.HasOne("Backend.Modules.UsuariosSeguridad.Entities.Usuario", "Usuario")
+                        .WithMany()
+                        .HasForeignKey("UsuarioId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_listas_deseos_usuario_id");
+
+                    b.Navigation("Usuario");
+                });
+
+            modelBuilder.Entity("Backend.Modules.PagosEnvios.Entities.Auditoria", b =>
+                {
+                    b.HasOne("Backend.Modules.UsuariosSeguridad.Entities.Usuario", null)
+                        .WithMany()
+                        .HasForeignKey("UsuarioId")
+                        .OnDelete(DeleteBehavior.SetNull);
+                });
+
+            modelBuilder.Entity("Backend.Modules.PagosEnvios.Entities.Envio", b =>
+                {
+                    b.HasOne("Backend.Modules.EmpresasTiendas.Entities.Almacen", null)
+                        .WithMany()
+                        .HasForeignKey("AlmacenOrigenId")
+                        .OnDelete(DeleteBehavior.SetNull);
+                });
+
+            modelBuilder.Entity("Backend.Modules.PagosEnvios.Entities.Pago", b =>
+                {
+                    b.HasOne("Backend.Modules.PagosEnvios.Entities.MetodoPago", null)
+                        .WithMany()
+                        .HasForeignKey("MetodoPagoId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Backend.Modules.PedidosPromociones.Entities.Pedido", null)
+                        .WithMany()
+                        .HasForeignKey("PedidoId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Backend.Modules.PagosEnvios.Entities.SeguimientoEnvio", b =>
+                {
+                    b.HasOne("Backend.Modules.PagosEnvios.Entities.Envio", null)
+                        .WithMany()
+                        .HasForeignKey("EnvioId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("Backend.Modules.PedidosPromociones.Entities.HistorialPedido", b =>
                 {
                     b.HasOne("Backend.Modules.PedidosPromociones.Entities.EstadoPedido", "EstadoAnterior")
@@ -1413,6 +1897,11 @@ namespace Backend.Migrations
             modelBuilder.Entity("Backend.Modules.EmpresasTiendas.Entities.Sucursal", b =>
                 {
                     b.Navigation("Almacenes");
+                });
+
+            modelBuilder.Entity("Backend.Modules.InventarioCompra.Entities.Carrito", b =>
+                {
+                    b.Navigation("Detalles");
                 });
 
             modelBuilder.Entity("Backend.Modules.PedidosPromociones.Entities.EstadoPedido", b =>
