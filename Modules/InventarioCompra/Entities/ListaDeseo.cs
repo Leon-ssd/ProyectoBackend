@@ -1,4 +1,5 @@
 using Backend.Modules.UsuariosSeguridad.Entities;
+using ProyectoBackend_PW2.Modules.Catalogo.Entities;
 
 namespace Backend.Modules.InventarioCompra.Entities;
 

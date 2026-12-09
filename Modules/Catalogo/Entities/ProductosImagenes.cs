@@ -4,7 +4,7 @@ public class ProductosImagenes
 {
     public int ImagenId { get; }
     public int ProductoId { get; set; }
-    public int? VarianteId { get; set; }
+    public long? VarianteId { get; set; }
     public string Url { get; set; }
     public string? TextoAlternativo { get; set; }
     public int Orden { get; set; }

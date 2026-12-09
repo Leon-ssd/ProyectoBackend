@@ -1,3 +1,5 @@
+using ProyectoBackend_PW2.Modules.Catalogo.Entities;
+
 namespace Backend.Modules.InventarioCompra.Entities;
 
 public class CarritoDetalle
