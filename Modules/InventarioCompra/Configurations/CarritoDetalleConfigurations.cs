@@ -45,10 +45,6 @@ public class CarritoDetalleConfigurations : IEntityTypeConfiguration<CarritoDeta
             .HasConstraintName("fk_carritos_detalles_carrito_id")
             .OnDelete(DeleteBehavior.Cascade);
 
-        builder.HasOne(x => x.Variante)
-            .WithMany()
-            .HasForeignKey(x => x.VarianteId)
-            .HasConstraintName("fk_carritos_detalles_variante_id")
-            .OnDelete(DeleteBehavior.Cascade);
+        
     }
 }
