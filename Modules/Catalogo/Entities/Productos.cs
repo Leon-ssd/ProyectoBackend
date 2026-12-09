@@ -16,4 +16,5 @@ public class Productos
     public Marcas? Marca { get; set; }
     public ICollection<ProductosCategorias> ProductosCategorias { get; set; }
     public ICollection<ProductosImagenes> ProductosImagenes { get; set; }
+    public ICollection<ProductoVariante> Variantes { get; set; } = [];
 }
